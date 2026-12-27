@@ -55,6 +55,11 @@ features:
     details: Browse release notes, compatibility changes and migration guidance for six product repositories and the docs.
     link: /en/updates/
     linkText: Browse the changelog
+  - icon: ✍️
+    title: Blog
+    details: Development notes, practical tips and reproducible experiments with rpi and WorkrPi.
+    link: /en/blog/
+    linkText: Read the blog
 ---
 
 ## Library-first: What Is the Core?

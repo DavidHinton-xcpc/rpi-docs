@@ -27,6 +27,21 @@ npm run docs:preview  # Preview the build locally
 5. English anchors must match English headings; use `{#english-slug}` when a stable anchor is needed.
 6. Run `npm run docs:build` to check for broken links and verify the build.
 
+## Write a blog post {#blog}
+
+Run these commands from the repository root. Replace `my-first-post` with a short URL slug made of lowercase letters, digits and hyphens.
+
+```sh
+npm run blog:new -- my-first-post
+npm run docs:dev
+```
+
+The first command creates `my-first-post.draft.md` in `docs/blog/posts/` and `docs/en/blog/posts/`. It will not overwrite a draft or published article. Open the local preview URL printed by VitePress and select **Blog** to preview your drafts. Git ignores these draft files and production builds exclude them. Files in `docs/public/` are public even when only a draft references them.
+
+Use a plain `#` heading for the title and a quoted `YYYY-MM-DD` date for sorting. Optional fields include `description` for the summary, `author` for the byline, `tags` for a list of topics and `cover` for an image path such as `/images/blog/tool-events.svg`. See the [first article](https://github.com/pi-rust/rpi-docs/blob/main/docs/en/blog/posts/tool-events.md) for an example.
+
+When both translations are ready, rename each file from `my-first-post.draft.md` to `my-first-post.md`. Keep the same filename in both languages so the language switch opens the matching article. Run `npm run docs:build`, then commit the posts and images and push to `main`. The [blog index](/en/blog/) lists posts by descending date. The date controls ordering only. Publication happens on deployment.
+
 ## Maintaining Recent Updates
 
 Both languages of [Recent Updates](/en/updates/) share `docs/.vitepress/updates.mjs`. Group entries by the UTC date of the GitHub release’s `published_at` field, newest first. Each `entry` takes a repository, tags and summaries in Chinese and English. Pass `preview` for prereleases or `commit` with a full commit SHA for repository changes. Separate related tags with spaces only when they share a repository, date and channel. Each gets its own source link.

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#102b3d"/><stop offset="1" stop-color="#0a5152"/></linearGradient>
+    <linearGradient id="panel" x2=".7" y2="1"><stop stop-color="#243f53"/><stop offset="1" stop-color="#142938"/></linearGradient>
+    <linearGradient id="chip" x2=".7" y2="1"><stop stop-color="#99f6e4"/><stop offset="1" stop-color="#31d8c8"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.4" fill="#b1f6fa" opacity=".24"/></pattern>
+  </defs>
+  <rect width="640" height="420" fill="url(#paper)"/>
+  <rect width="640" height="420" fill="url(#dots)"/>
+  <g transform="translate(75 58)">
+    <rect y="13" width="488" height="296" rx="24" fill="#0a1926" opacity=".42"/>
+    <rect width="488" height="296" rx="24" fill="url(#panel)" stroke="#54838b" stroke-width="2"/>
+    <path d="M0 56H488" stroke="#54717b" stroke-width="2"/>
+    <circle cx="34" cy="28" r="7" fill="#7dd3fc"/><circle cx="60" cy="28" r="7" fill="#c4b5fd"/><circle cx="86" cy="28" r="7" fill="#5eead4"/>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 116l12 12-12 12m0 70 12 12-12 12" stroke="#b5d5e0" stroke-width="5"/>
+      <path d="M77 128H404" stroke="#94aebb" stroke-width="4" stroke-dasharray="3 12"/>
+      <path d="M77 222H404" stroke="#50d5c3" stroke-width="4"/>
+      <g fill="#142938" stroke-width="4"><circle cx="85" cy="128" r="10" stroke="#94aebb"/><circle cx="85" cy="222" r="10" stroke="#50d5c3"/></g>
+      <g fill="#154a4c" stroke="#5eead4" stroke-width="4"><circle cx="420" cy="128" r="22"/><circle cx="420" cy="222" r="22"/><path d="m410 128 7 7 13-15m-20 102 7 7 13-15"/></g>
+      <rect x="209" y="180" width="84" height="84" rx="23" fill="url(#chip)"/>
+      <path d="m234 211-11 11 11 11m33-22 11 11-11 11m-12-28-9 34" stroke="#085152" stroke-width="5"/>
+    </g>
+  </g>
+</svg>

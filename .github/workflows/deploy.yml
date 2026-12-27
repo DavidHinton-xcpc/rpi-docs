@@ -77,7 +77,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for route in / /workrpi/ /rpi/ /updates/ /en/updates/ /manifest.webmanifest /sw.js; do
+          for route in / /workrpi/ /rpi/ /updates/ /en/updates/ /blog/ /en/blog/ /manifest.webmanifest /sw.js; do
             curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 15 \
               "https://rpi-docs.bigfisharc.cn$route" -o /dev/null
           done

@@ -55,6 +55,11 @@ features:
     details: 汇总 rpi、扩展、Packages、技能、WorkrPi、桌面插件和文档的更新，按仓库查阅版本变化、兼容要求与升级提示。
     link: /updates/
     linkText: 查看更新日志
+  - icon: ✍️
+    title: 博客
+    details: 分享 rpi 和 WorkrPi 的开发手记、使用技巧和可以动手复现的实验。
+    link: /blog/
+    linkText: 阅读博客
 ---
 
 ## 库优先（Library-first）：核心是什么？

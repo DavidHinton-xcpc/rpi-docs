@@ -1,7 +1,10 @@
 <script setup>
+import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import AdSlot from './AdSlot.vue'
 import PwaInstall from './PwaInstall.vue'
+
+const { page, frontmatter, lang } = useData()
 </script>
 
 <template>
@@ -11,6 +14,14 @@ import PwaInstall from './PwaInstall.vue'
     </template>
     <template #nav-screen-content-after>
       <PwaInstall />
+    </template>
+    <template #doc-before>
+      <div v-if="page.relativePath.startsWith('blog/posts/') || page.relativePath.startsWith('en/blog/posts/')" class="post-meta">
+        <a :href="lang.startsWith('en') ? '/en/blog/' : '/blog/'">← {{ lang.startsWith('en') ? 'Blog' : '博客' }}</a>
+        <time>{{ String(frontmatter.date).slice(0, 10) }}</time>
+        <span v-if="frontmatter.author">{{ frontmatter.author }}</span>
+        <span v-if="page.relativePath.endsWith('.draft.md')">{{ lang.startsWith('en') ? 'Draft' : '草稿' }}</span>
+      </div>
     </template>
     <template #doc-after>
       <AdSlot placement="after-document" />
@@ -24,3 +35,17 @@ import PwaInstall from './PwaInstall.vue'
     </template>
   </DefaultTheme.Layout>
 </template>
+
+<style scoped>
+.post-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+.post-meta a { color: var(--vp-c-brand-1); font-weight: 600; }
+.post-meta a:hover { text-decoration: underline; }
+</style>

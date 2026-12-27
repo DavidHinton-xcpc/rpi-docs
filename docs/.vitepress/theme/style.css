@@ -236,10 +236,10 @@
   }
 }
 
-/* Leave room for the eighth navigation link and the optional install button. */
-@media (min-width: 768px) and (max-width: 1151px) {
+/* Leave room for all nine links and the optional install button. */
+@media (min-width: 768px) and (max-width: 1399px) {
   .VPNavBar .VPNavBarMenuLink {
-    padding-inline: 6px;
+    padding-inline: clamp(4px, 1vw - 4px, 8px);
   }
 
   .VPNavBar .pwa-install {
@@ -255,12 +255,12 @@
   }
 }
 
-.updates-page .VPDoc:not(.has-sidebar) .content {
+:is(.updates-page, .blog-page) .VPDoc:not(.has-sidebar) .content {
   max-width: 1000px;
 }
 
-.updates-page .VPDoc .vp-doc,
-.updates-page .VPDoc .content-container {
+:is(.updates-page, .blog-page) .VPDoc .vp-doc,
+:is(.updates-page, .blog-page) .VPDoc .content-container {
   max-width: 936px;
 }
 

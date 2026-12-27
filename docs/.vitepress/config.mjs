@@ -38,6 +38,7 @@ function makeNav(prefix, en) {
     item(en ? 'Plugins' : '插件', '/plugins/', '/plugins'),
     item(en ? 'Ecosystem' : '生态与收录', '/ecosystem/', '/ecosystem'),
     item(en ? 'Updates' : '最近更新', '/updates/', '/updates'),
+    item(en ? 'Blog' : '博客', '/blog/', '/blog'),
   ]
 }
 
@@ -281,6 +282,7 @@ export default defineConfig({
   title: 'rpi 文档',
   description: 'rpi、扩展、Agent Packages、技能、WorkrPi、桌面插件与生态发布文档',
   head,
+  srcExclude: process.env.NODE_ENV === 'production' ? ['**/blog/posts/*.draft.md'] : [],
   themeConfig: { logo: '/logo.png' },
   locales: {
     root: {
