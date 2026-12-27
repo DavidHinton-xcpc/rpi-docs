@@ -107,11 +107,11 @@
 
 ## 安装速览
 
-macOS / Linux 可用以下命令安装 rpi 1.4.0 到 `~/.local/bin`。其他安装方式（npm、Cargo、Windows 等）见[安装与第一次运行](/rpi/getting-started)。
+**选择一种方式安装 rpi。** Apple 芯片的 Mac 和 Linux 可用 Homebrew，Windows x64 可用 Scoop。已有 Node.js 20+ 可选 npm，已有 Rust 1.88+ 可选 Cargo。Intel Mac 可选 macOS / Linux 脚本。
 
-<<< @/snippets/install-rpi.sh
+<!-- @include: @/.vitepress/includes/install.md -->
 
-这段命令只为当前终端设置 `PATH`。请将 `~/.local/bin` 加入 shell 的启动配置，确保新终端中的 `rpi --version` 输出 `rpi 1.4.0`。
+Homebrew 和 Scoop 使用各自仓库的版本，其他示例固定为 rpi 1.5.0。安装后用 `rpi --version` 确认。脚本安装的 `PATH` 设置见[安装与第一次运行](/rpi/getting-started)。
 
 ## 文档地图
 

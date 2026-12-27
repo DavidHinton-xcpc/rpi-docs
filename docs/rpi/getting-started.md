@@ -10,15 +10,13 @@
 
 安装目录是 `~/.local/bin`。请把 `export PATH="$HOME/.local/bin:$PATH"` 加入 shell 启动文件。若版本不符，用 `command -v rpi` 检查当前路径。
 
-预览时在 `sh "$script"` 后加 `--dry-run` 并去掉最后一行中 `)` 后面的命令。移除 `--cdn https://assets.bigfisharc.cn` 则从 GitHub Releases 下载。也可[手动下载归档和校验文件](https://github.com/bigfish1913/pi-rust/releases/tag/v1.4.0)。
+预览时在 `sh "$script"` 后加 `--dry-run` 并去掉最后一行中 `)` 后面的命令。移除 `--cdn https://assets.bigfisharc.cn` 则从 GitHub Releases 下载。也可[手动下载归档和校验文件](https://github.com/bigfish1913/pi-rust/releases/tag/v1.5.0)。
 
 ### Windows（x64）
 
 在 PowerShell 5.1 或更高版本中运行：
 
-```powershell
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/bigfish1913/pi-rust/v1.4.0/scripts/install.ps1).Content)) -Version 1.4.0
-```
+<!-- @include: @/.vitepress/includes/install.md#powershell -->
 
 脚本会校验 SHA-256 并安装到 `%LOCALAPPDATA%\Programs\rpi`，按提示把目录加入 `PATH`。`-DryRun` 可预览，`-Version` 和 `-Dir` 可指定版本与目录。
 
@@ -26,10 +24,7 @@
 
 需要 Node.js 20+，不需要 Rust：
 
-```bash
-npm install -g --foreground-scripts @bigfishnpm/rpi@1.4.0
-rpi --version
-```
+<!-- @include: @/.vitepress/includes/install.md#npm -->
 
 npm 安装器会下载对应平台的 GitHub Release 二进制，并校验压缩包和可执行文件的 SHA-256。支持 macOS x64/ARM64、Windows x64、Linux x64（glibc/musl）和 ARM64 glibc。
 
@@ -39,23 +34,17 @@ npm 安装器会下载对应平台的 GitHub Release 二进制，并校验压缩
 
 需要 Rust 1.88+：
 
-```bash
-cargo install rpi-cli --version 1.4.0 --locked
-rpi --version
-```
+<!-- @include: @/.vitepress/includes/install.md#cargo -->
 
 ### 包管理器
 
-```bash
-# Homebrew（Apple silicon macOS、Linux）
-brew tap bigfish1913/tap && brew install rpi
-```
+**Homebrew** 支持 Apple 芯片的 Mac 和 Linux（glibc，x64 / ARM64）。Intel Mac 可用本页的预编译安装脚本。
 
-```powershell
-# Scoop（Windows）
-scoop bucket add bigfish1913 https://github.com/bigfish1913/scoop-bucket
-scoop install rpi
-```
+<!-- @include: @/.vitepress/includes/install.md#brew -->
+
+**Scoop** 适用于 Windows x64。在 PowerShell 中执行以下命令。已添加 `bigfish1913` 软件源时，跳过第一行。
+
+<!-- @include: @/.vitepress/includes/install.md#scoop -->
 
 ## 第一次运行
 

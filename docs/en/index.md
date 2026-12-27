@@ -146,11 +146,11 @@ All three share the same implementation: debug tools in an embedded Agent first,
 
 ## Quick Start
 
-On macOS or Linux, install rpi 1.4.0 into `~/.local/bin` with the command below. See [Installation and First Run](/en/rpi/getting-started) for npm (Node.js 20+), Cargo and Windows instructions.
+**Choose one way to install rpi.** Use Homebrew on Apple silicon Macs or Linux, or Scoop on Windows x64. If you have Node.js 20+ or Rust 1.88+, you can use npm or Cargo respectively. On Intel Macs, select the macOS / Linux script.
 
-<<< @/snippets/install-rpi.sh
+<!-- @include: @/.vitepress/includes/install.md -->
 
-The command sets `PATH` for this terminal. Add `~/.local/bin` to your shell startup configuration and check that `rpi --version` prints `rpi 1.4.0` in a new terminal.
+Homebrew and Scoop use the versions in their repositories. The other examples pin rpi 1.5.0. Check `rpi --version` after installation. See [Installation and First Run](/en/rpi/getting-started) for script-specific `PATH` setup.
 
 Optionally install the official terminal extension.
 
@@ -158,18 +158,13 @@ Optionally install the official terminal extension.
 rpi install rpi-tui --github pi-rust/rpi-extension --version 0.24.4
 ```
 
-```sh
-# Configure a model (or use rpi auth login)
-export ANTHROPIC_API_KEY='your-api-key'
-# or OPENAI_API_KEY='your-api-key', or see "Configuration & Models" for a custom gateway
+Run `rpi auth login` or [configure your provider](/en/rpi/configuration) with `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`. Start a session with `rpi` in your project directory. For a single question, use `-p`.
 
-# Start a session in a project directory
-rpi
+```sh
 rpi -p "Summarize this project's directory structure"
-rpi --mode json -p "List the project's risks"
 ```
 
-For more installation options, custom Providers, Windows installation, and first-run instructions, see [Installation & First Run](/en/rpi/getting-started) and [Install WorkrPi](/en/workrpi/getting-started).
+Use `rpi --mode json -p "List the project's risks"` for a JSON event stream. For the desktop app, see [Install WorkrPi](/en/workrpi/getting-started).
 
 ## Architecture Layers
 

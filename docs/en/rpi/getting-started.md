@@ -10,15 +10,13 @@ Choose one installation method. The prebuilt option needs `curl`, `tar` and eith
 
 The destination is `~/.local/bin`. Add `export PATH="$HOME/.local/bin:$PATH"` to your shell startup file. If the version differs, check `command -v rpi`.
 
-For a preview, add `--dry-run` after `sh "$script"` and remove everything after `)` on the final line. Omit `--cdn https://assets.bigfisharc.cn` to download from GitHub Releases. You can also [download the archive and checksum manually](https://github.com/bigfish1913/pi-rust/releases/tag/v1.4.0).
+For a preview, add `--dry-run` after `sh "$script"` and remove everything after `)` on the final line. Omit `--cdn https://assets.bigfisharc.cn` to download from GitHub Releases. You can also [download the archive and checksum manually](https://github.com/bigfish1913/pi-rust/releases/tag/v1.5.0).
 
 ### Windows (x64)
 
 Run in PowerShell 5.1 or later:
 
-```powershell
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/bigfish1913/pi-rust/v1.4.0/scripts/install.ps1).Content)) -Version 1.4.0
-```
+<!-- @include: @/.vitepress/includes/install.md#powershell -->
 
 The script verifies the SHA-256 and installs to `%LOCALAPPDATA%\Programs\rpi`, prompting you to add the directory to `PATH`. `-DryRun` previews the installation, while `-Version` and `-Dir` specify the version and directory.
 
@@ -26,10 +24,7 @@ The script verifies the SHA-256 and installs to `%LOCALAPPDATA%\Programs\rpi`, p
 
 Requires Node.js 20+, no Rust:
 
-```bash
-npm install -g --foreground-scripts @bigfishnpm/rpi@1.4.0
-rpi --version
-```
+<!-- @include: @/.vitepress/includes/install.md#npm -->
 
 The npm installer downloads the GitHub Release binary for your platform and verifies the SHA-256 of both the archive and the executable. Supports macOS x64/ARM64, Windows x64, Linux x64 (glibc/musl), and ARM64 glibc.
 
@@ -39,23 +34,17 @@ For `download interrupted`, check access to GitHub Release assets or use the pre
 
 Requires Rust 1.88+:
 
-```bash
-cargo install rpi-cli --version 1.4.0 --locked
-rpi --version
-```
+<!-- @include: @/.vitepress/includes/install.md#cargo -->
 
 ### Package Managers
 
-```bash
-# Homebrew (Apple silicon macOS, Linux)
-brew tap bigfish1913/tap && brew install rpi
-```
+**Homebrew** supports Apple silicon Macs and Linux (glibc on x64 or ARM64). On Intel Macs, use the prebuilt installer above.
 
-```powershell
-# Scoop (Windows)
-scoop bucket add bigfish1913 https://github.com/bigfish1913/scoop-bucket
-scoop install rpi
-```
+<!-- @include: @/.vitepress/includes/install.md#brew -->
+
+**Scoop** supports Windows x64. Run these commands in PowerShell. Skip the first line if you already added the `bigfish1913` bucket.
+
+<!-- @include: @/.vitepress/includes/install.md#scoop -->
 
 ## First Run
 

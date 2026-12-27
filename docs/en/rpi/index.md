@@ -107,11 +107,11 @@ For a minimal example, offline testing with the faux provider, and tool and Prov
 
 ## Installation Overview
 
-On macOS or Linux, install rpi 1.4.0 into `~/.local/bin` with the command below. See [Installation and First Run](/en/rpi/getting-started) for npm (Node.js 20+), Cargo and Windows instructions.
+**Choose one way to install rpi.** Use Homebrew on Apple silicon Macs or Linux, or Scoop on Windows x64. If you have Node.js 20+ or Rust 1.88+, you can use npm or Cargo respectively. On Intel Macs, select the macOS / Linux script.
 
-<<< @/snippets/install-rpi.sh
+<!-- @include: @/.vitepress/includes/install.md -->
 
-The command sets `PATH` for this terminal. Add `~/.local/bin` to your shell startup configuration and check that `rpi --version` prints `rpi 1.4.0` in a new terminal.
+Homebrew and Scoop use the versions in their repositories. The other examples pin rpi 1.5.0. Check `rpi --version` after installation. See [Installation and First Run](/en/rpi/getting-started) for script-specific `PATH` setup.
 
 ## Documentation Map
 

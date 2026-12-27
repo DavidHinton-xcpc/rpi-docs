@@ -146,11 +146,11 @@ features:
 
 ## 快速开始
 
-macOS / Linux 可用以下命令安装 rpi 1.4.0 到 `~/.local/bin`。其他安装方式（npm、Cargo、Windows 等）见[安装与第一次运行](/rpi/getting-started)。
+**选择一种方式安装 rpi。** Apple 芯片的 Mac 和 Linux 可用 Homebrew，Windows x64 可用 Scoop。已有 Node.js 20+ 可选 npm，已有 Rust 1.88+ 可选 Cargo。Intel Mac 可选 macOS / Linux 脚本。
 
-<<< @/snippets/install-rpi.sh
+<!-- @include: @/.vitepress/includes/install.md -->
 
-这段命令只为当前终端设置 `PATH`。请将 `~/.local/bin` 加入 shell 的启动配置，确保新终端中的 `rpi --version` 输出 `rpi 1.4.0`。
+Homebrew 和 Scoop 使用各自仓库的版本，其他示例固定为 rpi 1.5.0。安装后用 `rpi --version` 确认。脚本安装的 `PATH` 设置见[安装与第一次运行](/rpi/getting-started)。
 
 可选，安装官方终端扩展。
 
@@ -158,18 +158,13 @@ macOS / Linux 可用以下命令安装 rpi 1.4.0 到 `~/.local/bin`。其他安�
 rpi install rpi-tui --github pi-rust/rpi-extension --version 0.24.4
 ```
 
-```sh
-# 配置模型（或使用 rpi auth login）
-export ANTHROPIC_API_KEY='your-api-key'
-# 或 OPENAI_API_KEY='your-api-key'，或参考「配置与模型」使用自定义网关
+运行 `rpi auth login` 登录，或通过 `ANTHROPIC_API_KEY`、`OPENAI_API_KEY` [配置模型](/rpi/configuration)。在项目目录运行 `rpi` 开始交互，单次提问可以用 `-p`。
 
-# 在项目目录开始会话
-rpi
+```sh
 rpi -p "总结这个项目的目录结构"
-rpi --mode json -p "列出项目的风险"
 ```
 
-更完整的安装方式、自定义 Provider、Windows 安装与首次运行说明见 [安装与第一次运行](/rpi/getting-started) 和 [安装 WorkrPi](/workrpi/getting-started)。
+需要 JSON 事件流时，可用 `rpi --mode json -p "列出项目的风险"`。桌面用户可直接[安装 WorkrPi](/workrpi/getting-started)。
 
 ## 架构分层
 
