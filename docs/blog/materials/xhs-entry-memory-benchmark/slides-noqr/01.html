@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:1080px;height:1440px;overflow:hidden;background:#f4f1e9;}
+body{font-family:"Noto Sans CJK SC","Noto Sans","DejaVu Sans",sans-serif;color:#101113;-webkit-font-smoothing:antialiased;}
+.slide{position:relative;width:1080px;height:1440px;padding:44px 60px 30px;overflow:hidden;background:#f4f1e9;display:flex;flex-direction:column;}
+.slide:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(16,17,19,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(16,17,19,.035) 1px, transparent 1px);
+  background-size:60px 60px;mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 72%);}
+.content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;}
+.top{display:flex;justify-content:space-between;align-items:center;height:58px;padding-bottom:14px;border-bottom:1px solid rgba(16,17,19,.14);margin-bottom:24px;flex:none;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand img{width:44px;height:44px;display:block;}
+.brand .name{font-size:22px;font-weight:800;letter-spacing:-.03em;}
+.brand .sep{width:1px;height:22px;background:rgba(16,17,19,.2);margin:0 4px;}
+.brand .tag{font-family:"JetBrains Mono",monospace;font-size:14px;color:#6f706d;letter-spacing:.02em;}
+.page{font-family:"JetBrains Mono",monospace;font-size:17px;color:#6f706d;letter-spacing:.04em;}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:17px;letter-spacing:.1em;color:#ec6b38;font-weight:600;flex:none;}
+h1{font-size:88px;line-height:1.04;letter-spacing:-.06em;font-weight:900;margin:0;}
+h2{font-size:62px;line-height:1.1;letter-spacing:-.05em;font-weight:900;margin:0;}
+h2 em,h1 em{font-style:normal;color:#ec6b38;}
+.sub{font-size:24px;color:#6f706d;line-height:1.45;margin-top:12px;}
+.mono{font-family:"JetBrains Mono","Noto Sans CJK SC",monospace;}
+.muted{color:#6f706d}
+.orange{color:#ec6b38}
+.card{background:#fffdf8;border:1px solid rgba(16,17,19,.14);border-radius:3px;}
+.card.orange-l{border-left:5px solid #ec6b38;}
+.card.ink-l{border-left:5px solid #101113;}
+.card.mint-l{border-left:5px solid #588b79;}
+.card.blue-l{border-left:5px solid #557f9e;}
+.card.violet-l{border-left:5px solid #7a6aa2;}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(16,17,19,.2);background:#fffdf8;color:#101113;border-radius:2px;padding:6px 12px;font-size:19px;font-weight:700;white-space:nowrap;}
+.pill.orange{border-color:rgba(236,107,56,.5);background:rgba(236,107,56,.08);color:#a84422;}
+.pill.dark{background:#101113;border-color:#101113;color:#fffdf8;}
+.pill.violet{border-color:rgba(122,106,162,.45);background:rgba(122,106,162,.09);color:#5b4a82;}
+.flowstep{border:1px solid rgba(16,17,19,.14);background:#fffdf8;padding:10px 12px;font-size:16px;color:#2b2c2a;line-height:1.4;border-radius:2px;}
+.flowstep .n{display:block;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:#ec6b38;margin-bottom:3px;}
+.small{font-size:20px;color:#6f706d;line-height:1.45;}
+.footer{margin-top:auto;padding-top:12px;border-top:1px solid rgba(16,17,19,.14);display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:15px;color:#6f706d;flex:none;}
+.footer .src{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap;}
+.imgframe{background:#fffdf8;border:1px solid rgba(16,17,19,.16);padding:7px;border-radius:2px;overflow:hidden;}
+.imgframe img{display:block;width:100%;height:100%;object-fit:contain;}
+.cap{font-size:16px;color:#6f706d;margin-top:8px;line-height:1.35;display:flex;justify-content:space-between;gap:10px;}
+.statnum{font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:-.05em;line-height:1;}
+.rule{height:1px;background:rgba(16,17,19,.12);}
+</style></head>
+<body><div class="slide"><div class="content">
+<div class="top">
+  <div class="brand">
+    <img src="file:///home/xiachen/xhs-rpi-bench/assets/rpi-logo.png" alt="rpi logo">
+    <span class="name">rpi</span><span class="sep"></span>
+    <span class="tag">Rust-native coding-agent runtime · 2026-12 内存横评</span>
+  </div>
+  <div class="page">01 / 17</div>
+</div>
+
+<div style="display:flex;flex-direction:column;flex:1;min-height:0;">
+  <div class="kicker">rpi · WorkRPi 桌面端 · 2026-12 内存实测</div>
+  <h1 style="margin-top:20px;font-size:84px;">同为 Rust 重写桌面端<br>真堆内存<em>差 2.7 倍</em></h1>
+  <div class="sub" style="font-size:25px;margin-top:16px;white-space:nowrap;">WorkRPi 桌面 vs OpenCode Rune · 同一道修 Bug 任务 · 3 轮中位数</div>
+
+  <div class="card" style="margin-top:28px;padding:24px 30px 20px;flex:1;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+      <span style="font-size:23px;font-weight:800;">峰值 RSS（MiB）</span>
+      <span class="mono" style="font-size:16px;color:#6f706d;">同一任务 · 越低越轻</span>
+    </div>
+    <div style="display:grid;grid-template-columns:300px 1fr 140px 140px;gap:14px;align-items:center;flex:1;border-bottom:1px solid rgba(16,17,19,.09);">
+      <div><div style="font-size:30px;font-weight:800;">WorkRPi 桌面</div><div class="small" style="font-size:17px;">Rust + GPUI 原生桌面</div></div>
+      <div style="height:46px;background:#ece8dd;"><div style="width:65.76%;height:100%;background:#ec6b38;"></div></div>
+      <div class="mono" style="font-size:42px;font-weight:800;text-align:right;color:#a84422;">414.0</div>
+      <div style="text-align:right;"><div class="small" style="font-size:15px;">真堆 Anon</div><div class="mono" style="font-size:28px;font-weight:800;color:#ec6b38;">121.1</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:300px 1fr 140px 140px;gap:14px;align-items:center;flex:1;">
+      <div><div style="font-size:30px;font-weight:800;">OpenCode Rune</div><div class="small" style="font-size:17px;">Rust/Rune 原生桌面</div></div>
+      <div style="height:46px;background:#ece8dd;"><div style="width:100%;height:100%;background:#9185bb;"></div></div>
+      <div class="mono" style="font-size:42px;font-weight:800;text-align:right;">629.6</div>
+      <div style="text-align:right;"><div class="small" style="font-size:15px;">真堆 Anon</div><div class="mono" style="font-size:28px;font-weight:800;color:#5b4a82;">329.4</div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;margin-top:2px;">
+      <div class="mono" style="font-size:17px;color:#6f706d;">同一任务 shop_tdd · 3 轮中位数</div>
+      <div style="font-size:19px;font-weight:700;"><span class="mono" style="color:#a84422;">RSS −34%</span><span style="color:#6f706d;"> · </span><span class="mono" style="color:#a84422;">真堆 −63%</span><span style="color:#6f706d;font-weight:500;font-size:16.5px;">（Anon 是真正私有堆内存）</span></div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:22px;">
+    <div class="card orange-l" style="padding:20px 22px;">
+      <div class="statnum" style="font-size:46px;color:#ec6b38;">121.1<span style="font-size:19px;"> MiB</span></div>
+      <div class="small" style="margin-top:8px;font-size:18px;">WorkRPi 桌面真堆 Anon<br>Rune 为 329.4 MiB</div>
+    </div>
+    <div class="card ink-l" style="padding:20px 22px;">
+      <div class="statnum" style="font-size:46px;">228.1<span style="font-size:19px;"> MiB</span></div>
+      <div class="small" style="margin-top:8px;font-size:18px;">WorkRPi 桌面空载 RSS<br>Rune 为 707.8 MiB</div>
+    </div>
+    <div class="card violet-l" style="padding:20px 22px;">
+      <div class="statnum" style="font-size:46px;color:#5b4a82;">5.3×</div>
+      <div class="small" style="margin-top:8px;font-size:18px;">cgroup 峰值差距<br>WorkRPi 174.0 vs Rune 930.0</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px;padding:18px 24px;background:#101113;color:#fffdf8;border-color:#101113;display:flex;justify-content:space-between;align-items:center;gap:20px;">
+    <div>
+      <div style="font-size:22px;font-weight:800;color:#ec6b38;">rpi · 更小、更快、更方便的 Rust 编程 Agent</div>
+      <div style="font-size:17px;color:#c9cbc5;margin-top:4px;">单二进制 · 插件 ABI · 六个入口共用一个核心</div>
+    </div>
+    <div class="mono" style="font-size:15px;color:#fffdf8;background:#ec6b38;padding:9px 12px;font-weight:700;white-space:nowrap;"><a href="https://github.com/bigfish1913/pi-rust" style="color:inherit;text-decoration:none;">github.com/bigfish1913/pi-rust</a></div>
+  </div>
+</div>
+
+<div class="footer"><span>同一任务 shop_tdd · 3 轮中位 · cgroup v2 + 200ms 采样 · 数据 2026-12-25</span><span class="src">github.com/DavidHinton-xcpc/rpi-benchmarks</span></div>
+</div></div></body></html>
