@@ -1,6 +1,6 @@
 # rpi Extensions
 
-rpi extensions are native Rust dynamic libraries (`cdylib`) loaded into the `rpi` host through a stable C ABI (`rpi-plugin-sdk`). Once installed, an extension can add tools, slash commands, model providers, UI components, event handlers, or service entry points to every session — without modifying the CLI itself.
+An rpi extension is a native Rust dynamic library (`cdylib`). The rpi host loads it through the C ABI defined by `rpi-plugin-sdk`. It can register tools, slash commands, model providers, UI components, event handlers or services. Session resource settings and tool policy determine what the model can use. For WorkrPi panels and toolbar entries, see [desktop plugins](/en/plugins/).
 
 [Extension catalog (35 entries, with downloads and source)](./catalog.md) · [Writing extensions](./authoring.md) · [Packaging and publishing](./publishing.md) · [How to get listed](/en/ecosystem/submit)
 

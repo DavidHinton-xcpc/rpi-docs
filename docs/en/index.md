@@ -79,6 +79,8 @@ features:
 
 ## From Building Blocks to a Complete Agent
 
+The diagram shows one way to package resources and add a desktop interface. A terminal session can load native extensions directly. A WorkrPi plugin can also provide a panel on its own.
+
 <CompositionDiagram />
 
 | Composition | Made of | Artifact and entry point |
@@ -88,10 +90,10 @@ features:
 | **Skills** | `SKILL.md` + references/scripts | `rpi install rust-borrow-triage --kind skill --version 0.1.7 --scope project`, see [Skill Catalog](/en/skills/catalog) |
 | **Prompts** | Persistent instructions (`SYSTEM.md`/`AGENTS.md`) and prompt commands | Project `.rpi/` or shipped inside a Package, see [Resource Management](/en/rpi/resources) |
 | **Agent Package** | **Skills + Extensions + Prompts (+ persistent instructions)** | ZIP + `rpi-package.json`; `rpi package install rpi-help --version 0.1.0` or select the main package in WorkrPi, see [Packages](/en/packages/) |
-| **WorkrPi desktop plugin** | **Package + UI** (panels, entries, command templates, panel permissions) | TAR + `plugin.json`; import the TAR in WorkrPi or `rpi-work install review-workbench`, see [Desktop Plugins](/en/plugins/) |
-| **Complete Agent** | **Everything combined**: core libraries + model + tools + skills + extensions + prompts + Package + plugin + UI + sessions/collaboration | WorkrPi desktop/mobile, `rpi` CLI, Web, IDE, MCP/A2A services, chat bots |
+| **WorkrPi desktop plugin** | **Desktop UI** (entries, panels, templates) with optional bundled or referenced packages, skills and native extensions | TAR + `plugin.json`; import the TAR in WorkrPi or `rpi-work install review-workbench`, see [Desktop Plugins](/en/plugins/) |
+| **Complete Agent** | Runtime, model and session with tools, skills, extensions, prompts and UI selected for the task | WorkrPi desktop/mobile, `rpi` CLI, Web, IDE, MCP/A2A services, chat bots |
 
-**In one sentence:** the core libraries are the engine, extensions/skills/prompts are the building blocks, **a Package is the distributable core, a plugin is the desktop productization, and everything combined is a complete Agent**.
+To reuse a set of instructions, skills and tool settings, choose an [Agent Package](/en/packages/). For new runtime capabilities or desktop interactions, [compare the two extension mechanisms](#extension-mechanisms).
 
 ## What Is rpi
 
@@ -99,7 +101,7 @@ features:
 
 - **Use it directly in the terminal**: Run `rpi` in a project directory and have it read code, edit files, run commands, plan tasks, and install extensions.
 - **Embed it in your own program**: Depend on `rpi-agent`, `rpi-ai`, and `rpi-tools` to build an Agent in your own Rust application.
-- **Write native extensions**: Compile a `cdylib` with `rpi-plugin-sdk` to add tools, commands, Providers, or service entry points to every session.
+- **Write native extensions**: Use `rpi-plugin-sdk` to build a `cdylib` that registers tools, commands, providers or services with the host that loads it.
 - **Compose a complete Agent**: Package instructions, skills, commands, and extensions as an Agent Package, or use it daily in the WorkrPi desktop app.
 - **Integrate with existing toolchains**: MCP client/server, ACP (Zed, Open WebUI), HTTP/SSE API, RPC service, Feishu/WeCom bots, A2A, Langfuse, and more.
 

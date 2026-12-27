@@ -2,6 +2,7 @@
 import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import AdSlot from './AdSlot.vue'
+import ExtensionOverview from './ExtensionOverview.vue'
 import PwaInstall from './PwaInstall.vue'
 
 const { page, frontmatter, lang } = useData()
@@ -29,6 +30,9 @@ const { page, frontmatter, lang } = useData()
     <template #aside-bottom>
       <PwaInstall />
       <AdSlot placement="sidebar-bottom" />
+    </template>
+    <template #home-features-before>
+      <ExtensionOverview />
     </template>
     <template #home-hero-after>
       <AdSlot placement="home-hero-after" />

@@ -1,6 +1,6 @@
 # rpi 扩展
 
-rpi 扩展是 Rust 原生动态库（`cdylib`），通过稳定的 C ABI（`rpi-plugin-sdk`）加载进 `rpi` 宿主。安装一个扩展后，它可以在所有会话中增加工具、斜杠命令、模型供应商、界面组件、事件处理器或服务入口——而无需修改 CLI 本体。
+rpi 原生扩展是 Rust 动态库（`cdylib`）。rpi 宿主通过 `rpi-plugin-sdk` 定义的 C ABI 加载扩展，注册工具、斜杠命令、模型供应商、界面组件、事件处理器或服务入口。模型实际能用的工具取决于会话加载的资源和工具策略。要给 WorkrPi 增加面板或工具栏入口，参见[桌面插件](/plugins/)。
 
 [扩展目录（35 个，含下载量与源码）](./catalog.md) · [编写扩展](./authoring.md) · [打包与发布](./publishing.md) · [如何收录](/ecosystem/submit)
 

@@ -79,6 +79,8 @@ features:
 
 ## 从积木到完整 Agent
 
+下图展示一条从资源打包到桌面交付的路径。终端会话也可以直接加载原生扩展，WorkrPi 插件也可以只提供面板。
+
 <CompositionDiagram />
 
 | 组合 | 由什么组成 | 产物与入口 |
@@ -88,10 +90,10 @@ features:
 | **技能** | `SKILL.md` + 参考资料/脚本 | `rpi install rust-borrow-triage --kind skill --version 0.1.7 --scope project`，见 [技能目录](/skills/catalog) |
 | **提示词** | 常驻指令（`SYSTEM.md`/`AGENTS.md`）、prompt commands | 项目 `.rpi/` 或随 Package 分发，见 [资源管理](/rpi/resources) |
 | **Agent Package** | **技能 + 扩展 + 提示词（+ 常驻指令）** | ZIP + `rpi-package.json`；`rpi package install rpi-help --version 0.1.0` 或在 WorkrPi 选择主包，见 [Packages](/packages/) |
-| **WorkrPi 桌面插件** | **Package + UI**（面板、入口、命令模板、面板权限） | TAR + `plugin.json`；WorkrPi 导入 TAR 或 `rpi-work install review-workbench`，见 [桌面插件](/plugins/) |
-| **完整 Agent** | **所有加在一起**：核心库 + 模型 + 工具 + 技能 + 扩展 + 提示词 + Package + 插件 + UI + 会话/协同 | WorkrPi 桌面/移动、`rpi` CLI、Web、IDE、MCP/A2A 服务、聊天机器人 |
+| **WorkrPi 桌面插件** | **桌面 UI**（入口、面板、模板），可附带或引用 Package、技能和原生扩展 | TAR + `plugin.json`；WorkrPi 导入 TAR 或 `rpi-work install review-workbench`，见 [桌面插件](/plugins/) |
+| **完整 Agent** | 运行时 + 模型 + 会话，按任务选用工具、技能、扩展、提示词和界面 | WorkrPi 桌面/移动、`rpi` CLI、Web、IDE、MCP/A2A 服务、聊天机器人 |
 
-**一句话理解**：核心库是引擎，扩展/技能/提示词是积木，**Package 是可分发内核，插件是桌面产品化，全部组合起来就是完整 Agent**。
+**如何选型**：要复用一套指令、技能和工具配置，用 [Agent Package](/packages/)。要增加运行时能力或桌面交互，参看[两种扩展机制](#extension-mechanisms)。
 
 ## rpi 是什么
 
@@ -99,7 +101,7 @@ features:
 
 - **终端里直接用**：在项目目录运行 `rpi`，让它读代码、改文件、执行命令、规划任务、安装扩展。
 - **嵌入自己的程序**：依赖 `rpi-agent`、`rpi-ai`、`rpi-tools`，在自己的 Rust 应用里构建 Agent。
-- **写作原生扩展**：用 `rpi-plugin-sdk` 编译 `cdylib`，为所有会话增加工具、命令、Provider 或服务入口。
+- **编写原生扩展**：使用 `rpi-plugin-sdk` 开发 `cdylib`，为加载它的宿主注册工具、命令、Provider 或服务入口。
 - **组合成完整 Agent**：把指令、技能、命令与扩展打包为 Agent Package，或在 WorkrPi 桌面中日常使用。
 - **接入现有工具链**：MCP 客户端/服务端、ACP（Zed、Open WebUI）、HTTP/SSE API、RPC 服务、飞书/企业微信机器人、A2A、Langfuse 等。
 
