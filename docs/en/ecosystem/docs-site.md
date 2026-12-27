@@ -27,6 +27,12 @@ npm run docs:preview  # Preview the build locally
 5. English anchors must match English headings; use `{#english-slug}` when a stable anchor is needed.
 6. Run `npm run docs:build` to check for broken links and verify the build.
 
+## Maintaining Recent Updates
+
+Both languages of [Recent Updates](/en/updates/) share `docs/.vitepress/updates.mjs`. Group entries by the UTC date of the GitHub release’s `published_at` field, newest first. Each `entry` takes a repository, tags and summaries in Chinese and English. Pass `preview` for prereleases or `commit` with a full commit SHA for repository changes. Separate related tags with spaces only when they share a repository, date and channel. Each gets its own source link.
+
+Update the coverage dates in `docs/updates/index.md` and `docs/en/updates/index.md`. Check the source links, repository filters and search in both languages after building.
+
 ## Automatic Deployment
 
 After pushing to `main` or merging a PR into `main`, GitHub Actions runs `.github/workflows/deploy.yml`:

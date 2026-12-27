@@ -157,7 +157,7 @@ packages/<name>/
 | 概念 | 内容 | 安装方式 | 使用位置 |
 | --- | --- | --- | --- |
 | Agent Package | 主包：指令、技能、命令、可选扩展的组合 | `rpi install NAME --kind package` / `rpi package install NAME` | rpi 会话、WorkrPi 资源配置、`rpi run package` |
-| Skill | 单个 `SKILL.md` 技能目录 | `rpi install NAME --kind skill --version 0.1.4` / `rpi import skill` | 会话中自动/显式调用 |
+| Skill | 单个 `SKILL.md` 技能目录 | `rpi install NAME --kind skill --version 0.1.7` / `rpi import skill` | 会话中自动/显式调用 |
 | Extension | Rust `cdylib`，增加工具/命令/Provider/服务 | `rpi install NAME --kind extension` | 全局预编译扩展 |
 | WorkrPi 桌面插件 | TAR 归档：桌面界面贡献 + 可选资源 | WorkrPi 导入 TAR / `rpi-work install ./plugin.tar` | WorkrPi 桌面工作台 |
 

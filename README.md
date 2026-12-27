@@ -42,6 +42,7 @@ python3 examples/check_extension.py
 | 技能 | `docs/skills/` | 技能概览、54 个技能目录、编写与发布 |
 | 桌面插件 | `docs/plugins/` | 20 个 WorkrPi 插件目录、安装与编写发布 |
 | 生态与收录 | `docs/ecosystem/` | 生态地图、如何收录、rpi-portal、文档站维护、术语与标记说明 |
+| 最近更新 | `docs/updates/` | 按日期、仓库、版本或功能查阅发布与提交摘要。中英文共用 `docs/.vitepress/updates.mjs`，维护步骤见 [文档站维护](docs/ecosystem/docs-site.md#维护最近更新) |
 
 新增或修改文档时请同步更新 `docs/en/` 下的英文版本；在 `docs/.vitepress/config.mjs` 的 `makeSidebar` 中为两种语言添加入口（英文路径使用 `/en` 前缀）。英文页面的内部链接使用 `/en/...`，并保持锚点与英文标题匹配。
 

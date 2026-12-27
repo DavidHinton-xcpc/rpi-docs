@@ -50,6 +50,11 @@ features:
     details: 官网与扩展市场，以及如何把扩展、技能包、插件或集合包提交到官网目录。
     link: /ecosystem/submit
     linkText: 了解如何收录
+  - icon: 🗓️
+    title: 最近更新
+    details: 汇总 rpi、扩展、Packages、技能、WorkrPi、桌面插件和文档的更新，按仓库查阅版本变化、兼容要求与升级提示。
+    link: /updates/
+    linkText: 查看更新日志
 ---
 
 ## 库优先（Library-first）：核心是什么？
@@ -75,7 +80,7 @@ features:
 | --- | --- | --- |
 | **核心** | Rust 库 | [SDK 集成](/rpi/sdk)：作为依赖嵌入，或由 CLI/WorkrPi 加载 |
 | **扩展** | Rust `cdylib`，增加工具、Provider、命令、事件或服务 | `rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7`，见 [扩展目录](/extensions/catalog) |
-| **技能** | `SKILL.md` + 参考资料/脚本 | `rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project`，见 [技能目录](/skills/catalog) |
+| **技能** | `SKILL.md` + 参考资料/脚本 | `rpi install rust-borrow-triage --kind skill --version 0.1.7 --scope project`，见 [技能目录](/skills/catalog) |
 | **提示词** | 常驻指令（`SYSTEM.md`/`AGENTS.md`）、prompt commands | 项目 `.rpi/` 或随 Package 分发，见 [资源管理](/rpi/resources) |
 | **Agent Package** | **技能 + 扩展 + 提示词（+ 常驻指令）** | ZIP + `rpi-package.json`；`rpi package install rpi-help --version 0.1.0` 或在 WorkrPi 选择主包，见 [Packages](/packages/) |
 | **WorkrPi 桌面插件** | **Package + UI**（面板、入口、命令模板、面板权限） | TAR + `plugin.json`；WorkrPi 导入 TAR 或 `rpi-work install review-workbench`，见 [桌面插件](/plugins/) |

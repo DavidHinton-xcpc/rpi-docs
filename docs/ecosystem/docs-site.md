@@ -27,6 +27,12 @@ npm run docs:preview  # 本地预览构建产物
 5. 英文页面的锚点需与英文标题一致；需要稳定锚点时使用 `{#english-slug}`。
 6. 运行 `npm run docs:build` 校验死链与构建。
 
+## 维护最近更新
+
+[最近更新](/updates/) 的中英文页面共用 `docs/.vitepress/updates.mjs`。按 GitHub Release 的 `published_at` 取 UTC 日期，最新日期放在前面。每条 `entry` 包含仓库、标签、中文摘要和英文摘要。预览版传入 `preview`，仓库变更传入 `commit` 并使用完整提交号。同仓库、同日、同类型的关联版本可以用空格分隔，页面会逐一生成来源链接。
+
+更新时同步调整 `docs/updates/index.md` 和 `docs/en/updates/index.md` 中的覆盖日期。构建后检查版本链接、仓库筛选和双语搜索。
+
 ## 自动发布
 
 推送到 `main` 或合并 PR 到 `main` 后，GitHub Actions 运行 `.github/workflows/deploy.yml`：

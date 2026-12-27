@@ -157,7 +157,7 @@ For all fields, `extensions.lock.json`, the build script (`scripts/build_package
 | Concept | Contents | Installation | Where Used |
 | --- | --- | --- | --- |
 | Agent Package | Primary package: a combination of instructions, skills, commands, and optional extensions | `rpi install NAME --kind package` / `rpi package install NAME` | rpi sessions, WorkrPi resource configuration, `rpi run package` |
-| Skill | A single `SKILL.md` skill directory | `rpi install NAME --kind skill --version 0.1.4` / `rpi import skill` | Automatic/explicit invocation in sessions |
+| Skill | A single `SKILL.md` skill directory | `rpi install NAME --kind skill --version 0.1.7` / `rpi import skill` | Automatic/explicit invocation in sessions |
 | Extension | Rust `cdylib` that adds tools/commands/Providers/services | `rpi install NAME --kind extension` | Global prebuilt extensions |
 | WorkrPi desktop plugin | TAR archive: desktop UI contributions + optional resources | WorkrPi TAR import / `rpi-work install ./plugin.tar` | WorkrPi desktop workbench |
 

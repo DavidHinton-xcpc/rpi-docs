@@ -53,11 +53,11 @@ rpi skills list --scope project
 
 `rpi-skills` 的 GitHub Actions 在 PR 上校验并打包；每次推送 `main` 后，流水线按该提交在 `main` 第一父链上的序号生成 `v0.1.x` 版本，并发布：
 
-- `<领域>-<版本>.zip`：该领域全部技能
-- `<领域>.json`：领域发行清单（名称、版本、资产、SHA-256）
+- `rpi-skills-<领域>-<版本>.zip`：该领域全部技能
+- `rpi-skills-<领域>.json`：领域发行清单（名称、版本、资产、SHA-256）
 - `index.json`：标签与各领域清单索引
 
-rpi 1.4.0 按名称安装技能时要求清单名为 `rpi-skills-<领域>.json`。官方技能集 v0.1.5 改用 `<领域>.json`，直接解析这一版会报 `invalid Skill index entry`。按名称安装时固定兼容的技能集版本 `0.1.4`，需要 v0.1.5 时请从目录导入。
+技能集 [v0.1.7](https://github.com/pi-rust/rpi-skills/releases/tag/v0.1.7) 已统一清单、ZIP 和包内名称。rpi 1.4.0 和 1.5.0 均可按名称安装。旧版 v0.1.5 的清单名缺少 `rpi-skills-` 前缀，会触发 `invalid Skill index entry`。需要该旧版时可从本地目录导入。
 
 ### CDN 镜像
 
@@ -81,7 +81,7 @@ https://assets.bigfisharc.cn/rpi-skills/releases/<标签>/
 发布物可以直接作为领域 Package 安装：
 
 ```sh
-rpi package install rust --manifest https://github.com/pi-rust/rpi-skills/releases/download/v0.1.5/rust.json
+rpi package install rpi-skills-rust --manifest https://github.com/pi-rust/rpi-skills/releases/download/v0.1.7/rpi-skills-rust.json
 ```
 
 随后在精确资源配置中选择 `main_package`（对应包名和 `scope: "global"`），并启用 `read` 工具让模型读取技能。

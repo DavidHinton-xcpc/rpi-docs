@@ -37,6 +37,7 @@ function makeNav(prefix, en) {
     item('WorkrPi', '/workrpi/', '/workrpi'),
     item(en ? 'Plugins' : '插件', '/plugins/', '/plugins'),
     item(en ? 'Ecosystem' : '生态与收录', '/ecosystem/', '/ecosystem'),
+    item(en ? 'Updates' : '最近更新', '/updates/', '/updates'),
   ]
 }
 

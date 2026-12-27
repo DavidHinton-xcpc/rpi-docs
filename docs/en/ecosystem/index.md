@@ -72,8 +72,7 @@ See [Website and Marketplace](./portal.md) for details.
 
 ## Documentation Site (rpi-docs)
 
-- 47+ Markdown pages, built with VitePress; top navigation and sidebar switch automatically by section.
-- This documentation site covers 7 sections: rpi, Extensions (including 35 detailed pages), Agent Packages, Skills, WorkrPi, Desktop Plugins, and Ecosystem and Submission.
+- This VitePress site has eight sections covering rpi, Extensions, Agent Packages, Skills, WorkrPi, Desktop Plugins, Ecosystem and Submission, and [Recent Updates](/en/updates/).
 - Pushing to `main` triggers GitHub Actions to build and sync to the `rpi-docs` bucket on NAS RustFS, served via Caddy → NAS Nginx → RustFS.
 - Supports PWA installation, local search, Umami analytics, and optional ad slot components.
 

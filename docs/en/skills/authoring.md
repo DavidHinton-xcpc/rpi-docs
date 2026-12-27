@@ -53,11 +53,11 @@ rpi skills list --scope project
 
 The GitHub Actions workflow in `rpi-skills` validates and packages on PRs; after each push to `main`, the pipeline generates a `v0.1.x` version based on the commit's ordinal number on the first-parent chain of `main` and publishes:
 
-- `<domain>-<version>.zip`: all skills in that domain
-- `<domain>.json`: domain release manifest (name, version, asset, SHA-256)
+- `rpi-skills-<domain>-<version>.zip`: all skills in that domain
+- `rpi-skills-<domain>.json`: domain release manifest (name, version, asset, SHA-256)
 - `index.json`: tag and domain manifest index
 
-For named skill installs, rpi 1.4.0 expects `rpi-skills-<domain>.json`. The v0.1.5 collection uses `<domain>.json`, which triggers `invalid Skill index entry`. Pin collection version `0.1.4` for named installs or import a directory for v0.1.5.
+The [v0.1.7 collection](https://github.com/pi-rust/rpi-skills/releases/tag/v0.1.7) aligns manifest, archive and package names. Named installs work with rpi 1.4.0 and 1.5.0. The older v0.1.5 manifests lack the `rpi-skills-` prefix, triggering `invalid Skill index entry`. Import a local directory if you need that exact release.
 
 ### CDN Mirroring
 
@@ -81,7 +81,7 @@ The pipeline downloads each CDN file to verify its SHA-256, and finally verifies
 Release artifacts can be installed directly as a domain Package:
 
 ```sh
-rpi package install rust --manifest https://github.com/pi-rust/rpi-skills/releases/download/v0.1.5/rust.json
+rpi package install rpi-skills-rust --manifest https://github.com/pi-rust/rpi-skills/releases/download/v0.1.7/rpi-skills-rust.json
 ```
 
 Then select `main_package` (corresponding to the package name and `scope: "global"`) in the exact resource configuration, and enable the `read` tool so the model can read skills.

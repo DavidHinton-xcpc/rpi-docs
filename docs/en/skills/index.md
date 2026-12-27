@@ -53,11 +53,11 @@ Related settings:
 ### 1. Install a skill by name
 
 ```sh
-rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project
+rpi install rust-borrow-triage --kind skill --version 0.1.7 --scope project
 rpi skill inspect rust-borrow-triage --scope project
 ```
 
-For named skill installs, rpi 1.4.0 expects `rpi-skills-<domain>.json`. The v0.1.5 collection uses `<domain>.json`, which triggers `invalid Skill index entry`. Pin collection version `0.1.4` for named installs or import a directory for v0.1.5.
+The [v0.1.7 collection](https://github.com/pi-rust/rpi-skills/releases/tag/v0.1.7) aligns manifest, archive and package names. Named installs work with rpi 1.4.0 and 1.5.0. The older v0.1.5 manifests lack the `rpi-skills-` prefix, triggering `invalid Skill index entry`. Import a local directory if you need that exact release.
 
 `--version` selects the collection release. Omitting `--scope project` installs globally. In that case inspect with `--scope global`.
 
@@ -137,7 +137,7 @@ skills/<domain>/<skill-name>/
 ## Versioning and Release Pipeline
 
 - Validation and packaging run on PRs; after each push to `main`, the pipeline generates `v0.1.x` based on the commit's ordinal number on the first-parent chain of `main`.
-- Each version releases `<domain>-<version>.zip`, `<domain>.json`, and `index.json`.
+- Starting with v0.1.6, releases include `rpi-skills-<domain>-<version>.zip`, `rpi-skills-<domain>.json`, and `index.json`.
 - After GitHub Release verification passes, assets are mirrored to RustFS at `https://assets.bigfisharc.cn/rpi-skills/releases/<tag>/`, downloading each file for SHA-256 verification and then verifying the index.
 - Mirroring requires Actions Secrets: `RPI_RUSTFS_ENDPOINT`, `RPI_RUSTFS_BUCKET`, `RPI_RUSTFS_ACCESS_KEY`, `RPI_RUSTFS_SECRET_KEY`; `RPI_CDN_BASE_URL` can override the CDN domain.
 - See [Authoring and Release](./authoring.md) for detailed steps.

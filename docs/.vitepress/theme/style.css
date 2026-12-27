@@ -236,6 +236,34 @@
   }
 }
 
+/* Leave room for the eighth navigation link and the optional install button. */
+@media (min-width: 768px) and (max-width: 1151px) {
+  .VPNavBar .VPNavBarMenuLink {
+    padding-inline: 6px;
+  }
+
+  .VPNavBar .pwa-install {
+    padding-inline: 8px;
+  }
+
+  .VPNavBar .pwa-install span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.updates-page .VPDoc:not(.has-sidebar) .content {
+  max-width: 1000px;
+}
+
+.updates-page .VPDoc .vp-doc,
+.updates-page .VPDoc .content-container {
+  max-width: 936px;
+}
+
 @media (max-width: 959px) {
   :root {
     --vp-layout-max-width: 100%;

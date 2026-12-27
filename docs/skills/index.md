@@ -53,11 +53,11 @@
 ### 1. 按名称安装一个技能
 
 ```sh
-rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project
+rpi install rust-borrow-triage --kind skill --version 0.1.7 --scope project
 rpi skill inspect rust-borrow-triage --scope project
 ```
 
-rpi 1.4.0 按名称安装技能时要求清单名为 `rpi-skills-<领域>.json`。官方技能集 v0.1.5 改用 `<领域>.json`，直接解析这一版会报 `invalid Skill index entry`。按名称安装时固定兼容的技能集版本 `0.1.4`，需要 v0.1.5 时请从目录导入。
+技能集 [v0.1.7](https://github.com/pi-rust/rpi-skills/releases/tag/v0.1.7) 已统一清单、ZIP 和包内名称。rpi 1.4.0 和 1.5.0 均可按名称安装。旧版 v0.1.5 的清单名缺少 `rpi-skills-` 前缀，会触发 `invalid Skill index entry`。需要该旧版时可从本地目录导入。
 
 `--version` 指技能集的版本。省略 `--scope project` 会安装到全局，检查时改用 `--scope global`。
 
@@ -137,7 +137,7 @@ skills/<业务域>/<技能名>/
 ## 版本与发布流水线
 
 - PR 上校验并打包；每次推送 `main` 后，流水线按该提交在 `main` 第一父链上的序号生成 `v0.1.x`。
-- 每个版本发布 `<领域>-<版本>.zip`、`<领域>.json` 与 `index.json`。
+- 从 v0.1.6 起发布 `rpi-skills-<领域>-<版本>.zip`、`rpi-skills-<领域>.json` 与 `index.json`。
 - GitHub Release 验证通过后镜像到 RustFS：`https://assets.bigfisharc.cn/rpi-skills/releases/<标签>/`，逐个下载校验 SHA-256 后再验证索引。
 - 镜像需要 Actions Secrets：`RPI_RUSTFS_ENDPOINT`、`RPI_RUSTFS_BUCKET`、`RPI_RUSTFS_ACCESS_KEY`、`RPI_RUSTFS_SECRET_KEY`；`RPI_CDN_BASE_URL` 可覆盖 CDN 域名。
 - 详细步骤见 [编写与发布](./authoring.md)。

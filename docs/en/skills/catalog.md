@@ -2,10 +2,10 @@
 
 This page lists all 54 skills across the four domains of `rpi-skills`. For installation, see [Skills Overview](./index.md#installing-skills).
 
-For named skill installs, rpi 1.4.0 expects `rpi-skills-<domain>.json`. The v0.1.5 collection uses `<domain>.json`, which triggers `invalid Skill index entry`. Pin collection version `0.1.4` for named installs or import a directory for v0.1.5.
+The [v0.1.7 collection](https://github.com/pi-rust/rpi-skills/releases/tag/v0.1.7) aligns manifest, archive and package names. Named installs work with rpi 1.4.0 and 1.5.0. The older v0.1.5 manifests lack the `rpi-skills-` prefix, triggering `invalid Skill index entry`. Import a local directory if you need that exact release.
 
 ```sh
-rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project
+rpi install rust-borrow-triage --kind skill --version 0.1.7 --scope project
 ```
 
 ## rpi

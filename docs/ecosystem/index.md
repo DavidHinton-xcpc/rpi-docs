@@ -72,8 +72,7 @@ GitHub topic 发现（rpi-extension / rpi-package / rpi-skills / rpi-plugins）
 
 ## 文档站（rpi-docs）
 
-- 47+ 个 Markdown 页面，使用 VitePress 构建；按分区自动切换顶部导航与侧边栏。
-- 本资料站覆盖 7 个分区：rpi、扩展（含 35 个详解页）、Agent Packages、技能、WorkrPi、桌面插件、生态与收录。
+- 本站使用 VitePress 构建，包含 rpi、扩展、Agent Packages、技能、WorkrPi、桌面插件、生态与收录、[最近更新](/updates/) 八个分区。
 - 推送到 `main` 后 GitHub Actions 自动构建并同步到 NAS RustFS 的 `rpi-docs` 桶，经 Caddy → NAS Nginx → RustFS 提供访问。
 - 支持 PWA 安装、本地搜索、Umami 统计与可开关的广告位组件。
 

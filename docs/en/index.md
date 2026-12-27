@@ -50,6 +50,11 @@ features:
     details: Official site and extension marketplace, plus how to submit extensions, skill packages, plugins, or collection packages to the official catalog.
     link: /en/ecosystem/submit
     linkText: Learn How to Submit
+  - icon: 🗓️
+    title: Recent Updates
+    details: Browse release notes, compatibility changes and migration guidance for six product repositories and the docs.
+    link: /en/updates/
+    linkText: Browse the changelog
 ---
 
 ## Library-first: What Is the Core?
@@ -75,7 +80,7 @@ features:
 | --- | --- | --- |
 | **Core** | Rust libraries | [SDK integration](/en/rpi/sdk): embed as dependencies, or let the CLI/WorkrPi load them |
 | **Extensions** | Rust `cdylib` that adds tools, Providers, commands, events, or services | `rpi install rpi-todo --github pi-rust/rpi-extension --version 0.3.7`, see [Extension Catalog](/en/extensions/catalog) |
-| **Skills** | `SKILL.md` + references/scripts | `rpi install rust-borrow-triage --kind skill --version 0.1.4 --scope project`, see [Skill Catalog](/en/skills/catalog) |
+| **Skills** | `SKILL.md` + references/scripts | `rpi install rust-borrow-triage --kind skill --version 0.1.7 --scope project`, see [Skill Catalog](/en/skills/catalog) |
 | **Prompts** | Persistent instructions (`SYSTEM.md`/`AGENTS.md`) and prompt commands | Project `.rpi/` or shipped inside a Package, see [Resource Management](/en/rpi/resources) |
 | **Agent Package** | **Skills + Extensions + Prompts (+ persistent instructions)** | ZIP + `rpi-package.json`; `rpi package install rpi-help --version 0.1.0` or select the main package in WorkrPi, see [Packages](/en/packages/) |
 | **WorkrPi desktop plugin** | **Package + UI** (panels, entries, command templates, panel permissions) | TAR + `plugin.json`; import the TAR in WorkrPi or `rpi-work install review-workbench`, see [Desktop Plugins](/en/plugins/) |
