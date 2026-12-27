@@ -2,6 +2,28 @@
 
 A WorkrPi node stores projects, sessions, and history. The desktop app can use the local node or connect to another computer; when a phone connects to the same node, it sees the same projects, sessions, and tasks.
 
+## Choose a connection method {#connect}
+
+Suppose the project lives on your office computer. Connect your laptop or phone to that node and open the same project and conversation to check progress and follow up. Files and commands stay on the office computer. Keep it awake. WorkrPi can [run in the background](#running-in-the-background).
+
+| Goal | How to connect |
+| --- | --- |
+| Work on this computer | Add a local project. Sharing can stay off. |
+| Use a second computer on the LAN | Enable local collaboration and LAN discovery on the host. Sign in through [nearby nodes](#connecting-to-another-computer-from-the-desktop) or enter a reachable address. |
+| Continue from a phone | Scan a [one-time authorization code](#one-time-qr-authorization) in WorkrPi, verify the computer and open the existing session. Set up [pairing](#cross-network-connections) before switching networks. |
+| Connect a desktop from another network | Share a [device invitation](#invite) over a trusted channel. The recipient can connect once or bind for automatic reconnection. |
+| Check a session in a browser | Enable [browser access](#accessing-from-a-browser) separately. Allow sending messages only if needed. |
+
+<script setup>
+import WorkrPiGallery from '../../../.vitepress/theme/WorkrPiGallery.vue'
+</script>
+
+<WorkrPiGallery :initial-view="2" />
+
+**Verify the node after connecting.** Check the node, project and session in the desktop title bar, then compare the latest message. If the phone shows older messages, check the connection first. Cached history can remain visible offline. Projects with the same name on different nodes keep separate data.
+
+These steps follow the [WorkrPi v0.1.89 connection guide](https://github.com/pi-rust/rpi-work/blob/v0.1.89/docs/guides/node-connection.md).
+
 ## Three ways to access this computer
 
 On the computer providing the service, open "Settings → Collaboration":
@@ -32,7 +54,9 @@ Under "Settings → Collaboration → Connect to Another Computer", you can choo
 - Recent connections
 - Connect from a QR code image
 
-You can also specify a node directly from the command line:
+For ordinary direct connections, install `rpi-node` on the client when prompted. You can leave sharing disabled on the client. Strict security mode disables nearby discovery. Use an authorization code from a trusted channel.
+
+When running the desktop from the `rpi-work` source tree, you can specify a node on the command line. This example targets an existing node on the same machine. Replace the loopback address with the actual node URL for a remote connection.
 
 ```sh
 task desktop -- --connect http://127.0.0.1:13031
@@ -51,12 +75,23 @@ Right-click a remote node in the left sidebar, or click "⋯" on the node row:
 
 1. On the computer providing the service, open the Collaboration home page and click "Show This Computer's QR Code".
 2. Scan it with the WorkrPi mobile app, or import the QR code image into the desktop app under "Connect to Another Computer → Connect from a QR Code Image".
-3. Verify the computer information, then choose:
-   - **Confirm binding and sign in**: binds the device and signs in (supports automatic reconnection across networks).
-   - **Authorize and open**: direct connection only, for this sign-in.
+3. Check the computer name, address and node identity. On mobile, choose **Authorize and open** for a direct sign-in. With remote pairing enabled, choose **Bind and sign in** to reconnect after switching networks. Desktop options are listed below.
 4. The QR code is valid for two minutes and can be used only once. After it expires, click "Regenerate QR Code".
 
 The client first verifies the TLS certificate fingerprint and node identity, then exchanges it for a short-lived ticket. The authorized HTTPS entry point uses `13033` by default; in multi-NIC or forwarding environments, you can use `RPI_WORK_APP_TLS_PUBLIC_URL` to specify an HTTPS address reachable from the phone.
+
+### Remember a desktop sign-in {#remember}
+
+For a direct QR login, choose **Authorize and Remember Sign-in** to restore access after a client restart for the remaining sign-in lifetime, up to 12 hours. A host restart, expiry or revocation requires fresh authorization. **Disconnect** pauses automatic reconnection.
+
+## Desktop invitations across networks {#invite}
+
+1. On the computer hosting the project, enable local collaboration and **Allow WorkrPi Connections** in **Settings → Collaboration**. Under **Remote Discovery**, enable **Allow Remote Pairing and Reconnection**, restart as prompted and check that the pairing service is available.
+2. Create an invitation under **Show QR Code → Share Invitations**. Share it only with the intended device through a trusted channel. Keep QR codes and invitation links private.
+3. On the other computer, open **Settings → Collaboration → Connect to Another Computer**. Select **Paste Invitation Link** or import the invitation QR image. Device invitations work without `rpi-node` on the receiving desktop.
+4. Check the target node. **This Time Only** requires a fresh invitation for the next connection. **Bind and Reconnect Automatically** stores a device key in the system credential store for future connections. Revoke access on the host computer.
+
+The desktop tries the node’s HTTPS address first. If the direct dial fails, it tries the invitation’s WSS relay. Both paths verify node identity and the certificate fingerprint. Resolve any mismatch with the host before proceeding.
 
 ## Shared password and two-factor authentication
 
@@ -91,10 +126,10 @@ When enabled:
 
 ## Cross-network connections
 
-1. On the computer providing the service, open "Settings → Collaboration → WAN Discovery", turn on "Allow cross-network pairing and automatic reconnection", and restart as prompted.
+1. On the computer providing the service, open "Settings → Collaboration → Remote Discovery", turn on "Allow Remote Pairing and Reconnection", and restart as prompted.
 2. Complete a one-time QR pairing between the phone and the computer.
 3. The phone stores a device key (Android uses system secure storage). After switching Wi-Fi or mobile networks, open the computer from "Recent connections" to reconnect automatically and renew sign-in.
-4. Under "WAN Discovery → Manage Bindings" on the computer, you can view bound devices and revoke individual ones by binding ID. "Forget node" on the phone only clears local records on the phone.
+4. Under "Remote Discovery → Manage Devices" on the computer, you can view bound devices and revoke individual ones by binding ID. "Forget node" on the phone only clears local records on the phone.
 
 The default pairing entry point is `wss://rpi-net.bigfisharc.cn/workrpi/v1/bridge`. For a self-hosted service, set the following before starting the desktop app:
 
@@ -174,5 +209,5 @@ Under "Settings → General → Background Mode":
 - Do not commit node passwords, model keys, or certificate private keys to repositories or share them publicly.
 - One-time QR codes are short-lived credentials; do not screenshot them publicly or reuse them.
 - For public access, enable strict security mode, a shared password, and two-factor authentication, and restrict access at the router or reverse proxy layer.
-- To revoke a lost device: revoke it by binding ID under "WAN Discovery → Manage Bindings" on the computer, then change the shared password.
+- To revoke a lost device: revoke it by binding ID under "Remote Discovery → Manage Devices" on the computer, then change the shared password.
 - Remote file writes are off by default; enable them only when you trust the client and the network.

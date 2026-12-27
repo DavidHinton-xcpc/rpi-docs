@@ -4,6 +4,14 @@ WorkrPi 是 rpi 的桌面工作台和移动客户端。它把项目、Agent 会�
 
 [下载最新版](https://github.com/pi-rust/rpi-work/releases/latest) · [全部版本](https://github.com/pi-rust/rpi-work/releases) · [源码仓库](https://github.com/pi-rust/rpi-work)
 
+<script setup>
+import WorkrPiShowcase from '../.vitepress/theme/WorkrPiShowcase.vue'
+</script>
+
+<WorkrPiShowcase />
+
+图片来源为 [WorkrPi 官网演示](https://rpi.bigfisharc.cn/workrpi.html)和[桌面插件验收截图](https://github.com/pi-rust/rpi-work/tree/v0.1.89/docs/reviews/desktop-plugin-platform)（[MIT 许可](/images/workrpi/LICENSE.txt)）。
+
 ## 产品组成
 
 | 组件 | 作用 | 运行位置 |

@@ -4,6 +4,14 @@ WorkrPi is the desktop workspace and mobile client for rpi. It brings projects, 
 
 [Download latest](https://github.com/pi-rust/rpi-work/releases/latest) · [All releases](https://github.com/pi-rust/rpi-work/releases) · [Source repository](https://github.com/pi-rust/rpi-work)
 
+<script setup>
+import WorkrPiShowcase from '../../.vitepress/theme/WorkrPiShowcase.vue'
+</script>
+
+<WorkrPiShowcase />
+
+Images from the [WorkrPi demo](https://rpi.bigfisharc.cn/workrpi.html) and the [desktop plugin acceptance tests](https://github.com/pi-rust/rpi-work/tree/v0.1.89/docs/reviews/desktop-plugin-platform) ([MIT license](/images/workrpi/LICENSE.txt)).
+
 ## Product Components
 
 | Component | Role | Runs on |
