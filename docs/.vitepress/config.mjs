@@ -16,7 +16,9 @@ const head = [
         src: umamiScriptUrl,
         defer: true,
         'data-website-id': umamiWebsiteId,
-        ...(umamiDomains ? { 'data-domains': umamiDomains } : {}),
+        'data-domains': umamiDomains,
+        'data-performance': 'true',
+        'data-recorder-url': process.env.UMAMI_RECORDER_URL || 'recorder.js',
       }]]
     : []),
 ]

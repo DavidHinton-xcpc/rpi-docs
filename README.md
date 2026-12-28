@@ -77,13 +77,14 @@ NAS 侧配置保存在 `deploy/`：
 
 ## Umami 统计
 
-站点默认接入自建 Umami：脚本来自 `https://stat.laofu.online/script.js`，使用独立的 `rpi 文档` 站点记录，数据只从 `rpi-docs.bigfisharc.cn` 上报。统计数据可在 https://stat.laofu.online 查看。
+站点使用[自建 Umami](https://stat.laofu.online) 的独立站点 `rpi 文档`。`script.js` 采集访问和页面性能数据。仅当当前域名在允许列表中时，主题才在统计脚本加载后使用同一站点 ID 加载 `recorder.js`。回放和热力图使用 Umami 后台的开关、采样率、遮罩和时长设置。详见[统计验证](docs/ecosystem/docs-site.md#统计与广告位)。
 
 默认值在 `docs/.vitepress/config.mjs` 中配置，也可以在构建环境中覆盖以下变量：
 
 | Variable | 用途 |
 | --- | --- |
 | `UMAMI_SCRIPT_URL` | Umami script.js 的完整地址 |
+| `UMAMI_RECORDER_URL` | 录制脚本地址，默认与统计脚本同目录的 `recorder.js` |
 | `UMAMI_WEBSITE_ID` | Umami 站点 ID |
 | `UMAMI_DOMAINS` | 允许统计的域名，默认 `rpi-docs.bigfisharc.cn` |
 

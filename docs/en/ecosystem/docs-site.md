@@ -77,8 +77,10 @@ NAS-side configuration is stored in `deploy/`:
 
 ## Analytics and Ad Slots
 
-- Self-hosted Umami is used by default: the script comes from `https://stat.laofu.online/script.js`, the dedicated site is recorded as `rpi Docs`, and reporting only comes from `rpi-docs.bigfisharc.cn`.
-- You can override `UMAMI_SCRIPT_URL`, `UMAMI_WEBSITE_ID`, and `UMAMI_DOMAINS` in the build environment.
+The documentation site uses a separate website ID on [self-hosted Umami](https://stat.laofu.online). `script.js` reports page views and performance. On allowed hosts, `recorder.js` uses the same ID for sampled session replays and heatmaps. Recordings can include visible page content, clicks, scrolling and navigation. The recorder masks form input. Review sampling, masking and recording duration in **Replays & Heatmaps**.
+
+- Configure `UMAMI_SCRIPT_URL`, `UMAMI_RECORDER_URL`, `UMAMI_WEBSITE_ID` and `UMAMI_DOMAINS` at build time. The recorder defaults to `recorder.js` next to the tracker. The comma-separated domain list defaults to `rpi-docs.bigfisharc.cn`.
+- In the browser network panel, check `/api/send` for `event` and `performance` requests. The recorder reads `/api/websites/<website-id>/recorder`. Sampled sessions send `record` or `heatmap` to `/api/record`. Each feature samples independently, so a single visit may show neither request.
 - Ad slot components are disabled by default; after setting `VITE_ADS_ENABLED=true` in the build environment, connect the ad script in `docs/.vitepress/theme/AdSlot.vue`. Placements are distinguished by `data-ad-placement` (below the homepage hero, after the document body, and at the bottom of the sidebar).
 
 ## Content Conventions

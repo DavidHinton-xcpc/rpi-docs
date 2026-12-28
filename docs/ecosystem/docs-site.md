@@ -77,8 +77,10 @@ NAS 侧配置保存在 `deploy/`：
 
 ## 统计与广告位
 
-- 默认接入自建 Umami：脚本来自 `https://stat.laofu.online/script.js`，独立站点记录 `rpi 文档`，只从 `rpi-docs.bigfisharc.cn` 上报。
-- 可在构建环境中覆盖 `UMAMI_SCRIPT_URL`、`UMAMI_WEBSITE_ID`、`UMAMI_DOMAINS`。
+文档站使用[自建 Umami](https://stat.laofu.online) 中独立的「rpi 文档」站点。`script.js` 采集访问和页面性能数据。允许列表内的域名会使用相同的站点 ID 加载 `recorder.js`，按采样设置记录会话回放和热力图。回放可能包含可见的页面内容、点击、滚动和页面切换。录制脚本会遮罩表单输入。采样率、遮罩级别和最长录制时长在后台 **Replays & Heatmaps** 中设置。
+
+- 构建时可覆盖 `UMAMI_SCRIPT_URL`、`UMAMI_RECORDER_URL`、`UMAMI_WEBSITE_ID` 和 `UMAMI_DOMAINS`。录制脚本默认使用统计脚本同目录下的 `recorder.js`。允许的域名用逗号分隔，默认仅 `rpi-docs.bigfisharc.cn`。
+- 在浏览器网络面板检查 `/api/send` 的 `event` 和 `performance` 请求。录制脚本会读取 `/api/websites/<website-id>/recorder`。命中采样后，浏览器向 `/api/record` 发送 `record` 或 `heatmap`。两项独立采样，单次访问可能都没有命中。
 - 广告位组件默认关闭；在构建环境设置 `VITE_ADS_ENABLED=true` 后，把广告脚本接入 `docs/.vitepress/theme/AdSlot.vue`。位置通过 `data-ad-placement` 区分（首页 Hero 下方、文档正文后、侧边栏底部）。
 
 ## 内容约定
