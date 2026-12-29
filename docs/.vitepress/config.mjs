@@ -82,6 +82,7 @@ function makeSidebar(prefix, en) {
         { text: en ? 'How to Get Listed' : '如何收录', link: link('/ecosystem/submit') },
         { text: en ? 'Official Site & Marketplace' : '官网与扩展市场', link: link('/ecosystem/portal') },
         { text: en ? 'Docs Site Maintenance' : '文档站维护', link: link('/ecosystem/docs-site') },
+        { text: en ? 'PI / RPI / PI Blood Benchmark' : 'PI / RPI / PI Blood 横向基准', link: '/blog/materials/pi-blood-benchmark/index.html' },
         { text: en ? 'Glossary & Conventions' : '术语与标记说明', link: link('/ecosystem/glossary') },
       ],
     },

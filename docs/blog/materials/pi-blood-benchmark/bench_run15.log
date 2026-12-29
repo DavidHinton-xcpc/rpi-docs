@@ -1,0 +1,246 @@
+{"machine": "Intel(R) Core(TM) i5-4210U CPU @ 1.70GHz", "memory GB": 7, "kernel": "7.0.0-48-generic", "distro": "Ubuntu 26.04 (Linux)", "arch": "x86_64", "node": "v22.24.0", "rg": true, "fd": false, "rounds": 15, "versions": {"pi": "1.12.0", "rpi": "rpi 1.5.0", "pi-blood": "0.1.6-alpha"}} 
+load 0.6
+
+Ready to type  (waited 6 s for a quiet machine, 0 runs without one)
+  pi                  ms 522 [511-540] 19.19x(18.65-19.80)
+                      first drawn ms 511 [505-533] 18.80x(18.30-19.61)
+                      MB 112 [111-112] 6.62x(6.54-6.64)
+                      peak MB 119 [118-119] 6.25x(6.20-6.28)
+                      page-ins 21289 [21188-21369] 9.48x(9.43-9.51)
+                      key ms 2.70 [2.68-2.72] 1.29x(1.28-1.30)
+                      slow key ms 4.06 [3.89-4.41] 1.70x(1.58-1.84)
+  rpi                 ms 31.2 [30.9-31.5] 1.15x(1.11-1.17)
+                      first drawn ms 14.9 [14.7-15.3] 0.55x(0.53-0.57)
+                      MB 23.7 [23.6-23.9] 1.41x(1.39-1.42)
+                      peak MB 26.3 [26.2-26.5] 1.38x(1.37-1.40)
+                      page-ins 1248 [1245-1252] 0.56x(0.55-0.56)
+                      key ms 0.84 [0.83-0.85] 0.40x(0.39-0.41)
+                      slow key ms 0.96 [0.94-1.00] 0.40x(0.37-0.42)
+  pi-blood            ms 27.2 [26.8-28.0]
+                      first drawn ms 27.2 [26.8-28.0]
+                      MB 16.8 [16.8-17.0]
+                      peak MB 19.0 [18.9-19.2]
+                      page-ins 2246 [2241-2249]
+                      key ms 2.10 [2.08-2.10]
+                      slow key ms 2.39 [2.27-2.57]
+
+Ready to type, terminal answers no queries  (waited 3 s for a quiet machine, 0 runs without one)
+  pi                  ms 512 [499-532] 4.08x(3.96-4.23)
+                      first drawn ms 508 [491-523] 4.04x(3.89-4.17)
+                      MB 114 [112-115] 6.81x(6.63-6.86)
+                      peak MB 119 [118-119] 6.29x(6.23-6.30)
+                      page-ins 20909 [20658-21098] 9.34x(9.21-9.42)
+  rpi                 ms 2034 [2033-2034] 16.20x(15.91-16.23)
+                      first drawn ms 2018 [2016-2018] 16.07x(15.83-16.09)
+                      MB 23.7 [23.6-23.9] 1.41x(1.39-1.42)
+                      peak MB 26.3 [26.2-26.4] 1.40x(1.38-1.40)
+                      page-ins 1244 [1240-1248] 0.56x(0.55-0.56)
+  pi-blood            ms 126 [125-127]
+                      first drawn ms 126 [125-127]
+                      MB 16.8 [16.8-17.0]
+                      peak MB 18.9 [18.9-19.0]
+                      page-ins 2240 [2236-2244]
+
+Print a reply  (waited 6 s for a quiet machine, 0 runs without one)
+  pi                  ms 552 [546-564] 30.88x(30.24-31.61)
+                      cpu ms 705 [695-722] 37.47x(36.40-38.49)
+                      peak MB 114 [114-114] 3.25x(3.25-3.26)
+                      peak resident MB 114 [114-114] 3.25x(3.24-3.26)
+                      page-ins 0.00 [0.00-0.00]
+                      request bytes 5579 [5579-5579] 1.07x(1.07-1.07)
+  rpi                 ms 14.9 [14.7-15.5] 0.83x(0.82-0.87)
+                      cpu ms 15.3 [14.9-15.5] 0.82x(0.78-0.83)
+                      peak MB 35.0 [35.0-35.0] 1.00x(1.00-1.00)
+                      peak resident MB 35.0 [35.0-35.0] 1.00x(1.00-1.00)
+                      page-ins 0.00 [0.00-0.00]
+                      request bytes 8393 [8393-8393] 1.61x(1.61-1.61)
+  pi-blood            ms 17.9 [17.5-18.2]
+                      cpu ms 18.8 [18.4-19.3]
+                      peak MB 35.0 [35.0-35.0]
+                      peak resident MB 35.0 [35.0-35.0]
+                      page-ins 0.00 [0.00-0.00]
+                      request bytes 5207 [5207-5207]
+
+Print a reply in a git project with rules and 50 skills  (waited 6 s for a quiet machine, 0 runs without one)
+  pi                  ms 596 [587-618] 17.96x(17.29-18.69)
+                      cpu ms 743 [727-816] 21.94x(21.09-24.23)
+                      peak MB 114 [114-115] 3.27x(3.26-3.30)
+                      peak resident MB 114 [114-115] 3.27x(3.26-3.30)
+                      page-ins 0.00 [0.00-0.00]
+                      request bytes 21322 [21322-21322] 1.00x(1.00-1.00)
+  rpi                 ms 25.5 [24.5-25.6] 0.77x(0.73-0.79)
+                      cpu ms 25.9 [25.1-26.3] 0.77x(0.73-0.78)
+                      peak MB 35.0 [35.0-35.0] 1.00x(1.00-1.00)
+                      peak resident MB 35.0 [35.0-35.0] 1.00x(1.00-1.00)
+                      page-ins 0.00 [0.00-0.00]
+                      request bytes 24367 [24367-24367] 1.15x(1.15-1.15)
+  pi-blood            ms 33.2 [32.3-34.7]
+                      cpu ms 33.8 [33.3-35.9]
+                      peak MB 35.0 [35.0-35.0]
+                      peak resident MB 35.0 [35.0-35.0]
+                      page-ins 0.00 [0.00-0.00]
+                      request bytes 21261 [21261-21261]
+
+Print a reply after 2,000 messages  (waited 6 s for a quiet machine, 0 runs without one)
+  pi                  ms 637 [627-648] 8.84x(8.67-8.99)
+                      cpu ms 902 [883-913] 12.42x(12.17-12.59)
+                      peak MB 117 [115-117] 3.31x(3.27-3.33)
+                      peak resident MB 117 [115-117] 3.31x(3.29-3.33)
+                      page-ins 0.00 [0.00-0.00]
+  rpi                 ms 95.1 [93.8-101] 1.32x(1.30-1.40)
+                      cpu ms 95.3 [93.9-101] 1.31x(1.29-1.39)
+                      peak MB 38.5 [38.3-38.5] 1.09x(1.09-1.09)
+                      peak resident MB 38.5 [38.3-38.5] 1.09x(1.09-1.09)
+                      page-ins 0.00 [0.00-0.00]
+  pi-blood            ms 72.1 [71.8-72.7]
+                      cpu ms 72.6 [72.4-73.4]
+                      peak MB 35.2 [35.2-35.2]
+                      peak resident MB 35.2 [35.2-35.2]
+                      page-ins 0.00 [0.00-0.00]
+
+Open 2,000 messages in the terminal  (waited 6 s for a quiet machine, 0 runs without one)
+  pi                  ms 945 [926-957] 5.29x(5.12-5.36)
+                      first drawn ms 534 [525-549] 8.62x(8.39-8.82)
+                      MB 149 [149-149] 5.20x(5.18-5.20)
+                      peak MB 153 [153-153] 4.96x(4.94-4.97)
+                      page-ins 32256 [32164-32290] 6.55x(6.53-6.56)
+                      key ms 7.03 [6.92-7.10] 0.91x(0.90-0.93)
+                      slow key ms 8.95 [8.37-9.82] 1.06x(0.99-1.14)
+  rpi                 ms 96.1 [93.8-101] 0.54x(0.52-0.56)
+                      first drawn ms 82.8 [80.5-87.9] 1.34x(1.29-1.40)
+                      MB 30.2 [30.1-30.5] 1.05x(1.05-1.06)
+                      peak MB 32.9 [32.7-33.1] 1.06x(1.06-1.07)
+                      page-ins 2399 [2396-2404] 0.49x(0.49-0.49)
+                      key ms 0.89 [0.86-0.89] 0.12x(0.11-0.12)
+                      slow key ms 0.99 [0.96-1.10] 0.12x(0.11-0.13)
+  pi-blood            ms 179 [177-183]
+                      first drawn ms 61.9 [61.5-63.8]
+                      MB 28.7 [28.6-28.7]
+                      peak MB 30.8 [30.8-30.9]
+                      page-ins 4923 [4922-4927]
+                      key ms 7.69 [7.64-7.73]
+                      slow key ms 8.42 [8.24-8.90]
+
+20 bash calls  (waited 6 s for a quiet machine, 0 runs without one)
+  pi                  ms 858 [845-875] 8.98x(8.72-9.20)
+                      cpu ms 1296 [1280-1309] 14.76x(14.30-14.95)
+                      peak MB 130 [128-131] 3.70x(3.63-3.73)
+                      peak resident MB 130 [128-131] 3.70x(3.63-3.73)
+                      page-ins 0.00 [0.00-0.00]
+                      connections 1.00 [1.00-1.00] 0.05x(0.05-0.05)
+  rpi                 ms 90.7 [89.6-91.9] 0.95x(0.92-0.97)
+                      cpu ms 90.8 [89.6-91.8] 1.03x(1.01-1.05)
+                      peak MB 35.2 [35.2-35.2] 1.00x(1.00-1.00)
+                      peak resident MB 35.2 [35.2-35.2] 1.00x(1.00-1.00)
+                      page-ins 0.00 [0.00-0.00]
+                      connections 1.00 [1.00-1.00] 0.05x(0.05-0.05)
+  pi-blood            ms 95.6 [93.9-98.1]
+                      cpu ms 87.8 [86.8-90.4]
+                      peak MB 35.2 [35.2-35.2]
+                      peak resident MB 35.2 [35.2-35.2]
+                      page-ins 0.00 [0.00-0.00]
+                      connections 21.0 [21.0-21.0]
+
+10 reads and 10 edits  (waited 6 s for a quiet machine, 0 runs without one)
+  pi                  ms 782 [774-793] 11.49x(11.26-11.80)
+                      cpu ms 1166 [1150-1175] 20.20x(19.84-20.83)
+                      peak MB 129 [129-132] 3.68x(3.66-3.75)
+                      peak resident MB 129 [129-132] 3.68x(3.66-3.75)
+                      page-ins 0.00 [0.00-0.00]
+  rpi                 ms 65.0 [64.5-66.7] 0.95x(0.94-0.99)
+                      cpu ms 61.2 [59.8-62.4] 1.06x(1.04-1.10)
+                      peak MB 35.2 [35.2-35.2] 1.00x(1.00-1.00)
+                      peak resident MB 35.2 [35.2-35.2] 1.00x(1.00-1.00)
+                      page-ins 0.00 [0.00-0.00]
+  pi-blood            ms 68.1 [66.8-70.3]
+                      cpu ms 57.8 [55.7-58.8]
+                      peak MB 35.2 [35.2-35.2]
+                      peak resident MB 35.2 [35.2-35.2]
+                      page-ins 0.00 [0.00-0.00]
+
+A command that prints 6.9 MB  (waited 6 s for a quiet machine, 0 runs without one)
+  pi                  ms 698 [692-715] 6.31x(6.23-6.46)
+                      cpu ms 949 [930-963] 7.03x(6.81-7.21)
+                      peak MB 134 [133-145] 3.79x(3.76-3.97)
+                      peak resident MB 134 [133-145] 3.79x(3.77-3.97)
+                      page-ins 0.00 [0.00-0.00]
+  rpi                 ms 283 [277-298] 2.56x(2.50-2.69)
+                      cpu ms 325 [319-338] 2.40x(2.32-2.50)
+                      peak MB 35.3 [35.2-35.3] 1.00x(1.00-1.00)
+                      peak resident MB 35.3 [35.2-35.3] 1.00x(1.00-1.00)
+                      page-ins 0.00 [0.00-0.00]
+  pi-blood            ms 111 [108-112]
+                      cpu ms 135 [130-138]
+                      peak MB 35.3 [35.2-35.3]
+                      peak resident MB 35.3 [35.2-35.3]
+                      page-ins 0.00 [0.00-0.00]
+
+Codemode: CPU loop  (waited 0 s for a quiet machine, 0 runs without one)
+  pi                  -  no codemode
+  rpi                 -  no codemode
+  pi-blood            -  no codemode
+
+Codemode: 300 tool calls  (waited 0 s for a quiet machine, 0 runs without one)
+  pi                  -  no codemode
+  rpi                 -  no codemode
+  pi-blood            -  no codemode
+
+Stream an answer for 5 s  (waited 3 s for a quiet machine, 0 runs without one)
+  pi                  cpu ms 2930 [2813-2982] 4.80x(4.59-4.90)
+                      last delta to screen ms 30.5 [25.7-35.0] 2.70x(1.31-3.67)
+                      peak MB 141 [139-141] 7.00x(6.94-7.04)
+                      key ms 4.01 [3.67-4.18] 1.29x(1.17-1.35)
+                      slow key ms 7.85 [6.84-8.48] 1.58x(1.37-1.76)
+  rpi                 cpu ms 760 [742-785] 1.25x(1.21-1.29)
+                      last delta to screen ms 8.52 [5.58-11.6] 0.75x(0.30-1.16)
+                      peak MB 32.6 [32.1-32.7] 1.63x(1.60-1.63)
+                      key ms 2.57 [1.69-3.66] 0.83x(0.52-1.24)
+                      slow key ms 16.5 [15.0-20.3] 3.31x(2.97-4.13)
+  pi-blood            cpu ms 610 [602-620]
+                      last delta to screen ms 11.3 [9.28-21.2]
+                      peak MB 20.1 [20.0-20.1]
+                      key ms 3.11 [3.09-3.16]
+                      slow key ms 4.98 [4.65-5.16]
+
+Draw a 120 kB answer that arrives at once  (waited 3 s for a quiet machine, 0 runs without one)
+  pi                  ms 648 [641-659] 3.31x(3.15-3.57)
+                      cpu ms 1050 [1040-1065] 6.00x(5.00-6.24)
+                      peak MB 157 [156-157] 6.49x(6.43-6.62)
+  rpi                 ms 337 [328-342] 1.72x(1.62-1.85)
+                      cpu ms 620 [612-640] 3.54x(3.00-3.76)
+                      peak MB 67.8 [67.2-68.6] 2.81x(2.77-2.87)
+  pi-blood            ms 196 [183-204]
+                      cpu ms 175 [170-208]
+                      peak MB 24.1 [23.7-24.3]
+
+Idle for 10 s  (waited 2 s for a quiet machine, 0 runs without one)
+  pi                  cpu ms 0.00 [0.00-0.00] 0.00x(0.00-0.00)
+                      wakeups 2.00 [2.00-2.00] 0.10x(0.09-0.10)
+  rpi                 cpu ms 50.0 [40.0-50.0] 5.00x(2.00-5.00)
+                      wakeups 0.00 [0.00-0.00] 0.00x(0.00-0.00)
+  pi-blood            cpu ms 10.0 [10.0-20.0]
+                      wakeups 21.0 [20.0-21.5]
+
+10 open sessions  (waited 2 s for a quiet machine, 0 runs without one)
+  pi                  MB 692 [690-693] 12.57x(12.53-12.61)
+  rpi                 MB 48.6 [48.3-48.6] 0.88x(0.88-0.88)
+  pi-blood            MB 55.0 [55.0-55.1]
+
+One rejected HTTPS request to https://example.com  (waited 6 s for a quiet machine, 0 runs without one)
+  pi                  ms 2436 [1237-3480] 1.04x(0.28-2.55)
+                      cpu ms 800 [768-819] 14.72x(14.13-15.20)
+                      peak MB 116 [115-116] 2.84x(2.84-2.84)
+                      peak resident MB 116 [115-116] 2.84x(2.84-2.84)
+                      page-ins 0.00 [0.00-0.00]
+  rpi                 ms 2985 [887-30999] 1.27x(0.19-29.47)
+                      cpu ms 26.7 [24.8-27.9] 0.49x(0.47-0.51)
+                      peak MB 40.7 [40.7-40.7] 1.00x(1.00-1.00)
+                      peak resident MB 40.7 [40.7-40.7] 1.00x(1.00-1.00)
+                      page-ins 0.00 [0.00-0.00]
+  pi-blood            ms 2350 [955-5691]
+                      cpu ms 54.4 [52.8-55.8]
+                      peak MB 40.7 [40.7-40.7]
+                      peak resident MB 40.7 [40.7-40.7]
+                      page-ins 0.00 [0.00-0.00]
+
+load 0.2

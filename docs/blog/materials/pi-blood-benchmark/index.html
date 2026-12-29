@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PI · RPI · PI Blood 横向对比报告 v2（源码解析版）</title>
+<style>
+:root{--bg:#f7f2ea;--panel:#fffdf9;--ink:#211a16;--muted:#75675d;--line:#e7dacb;--pi:#556070;--rpi:#0f766e;--blood:#c81e1e;--gold:#f4c76b;}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+.hero{background:radial-gradient(900px 420px at 75% 0,#f7c8bd 0,transparent 60%),linear-gradient(140deg,#211714 0%,#3a2520 55%,#5a211c 100%);color:#fff;padding:54px 20px 42px;border-radius:0 0 34px 34px;box-shadow:0 16px 45px rgba(50,25,18,.25)}
+.hero-inner{max-width:1140px;margin:0 auto}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12px;color:#ffc9ba;margin-bottom:8px}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.12;margin:0 0 12px}
+.hero p{color:#ecdcd5;max-width:930px;margin:8px 0 0;font-size:15.5px}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.pill{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;font-size:13px}
+.pill.gold{background:#f4c76b;color:#2c1e00;border-color:#f4c76b;font-weight:700}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.toc a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 13px;font-size:13px}
+.toc a:hover{background:rgba(255,255,255,.16)}
+section{margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(70,45,25,.06)}
+h2{font-size:25px;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+h3{font-size:18px;margin:22px 0 10px}
+h4{margin:0;font-size:16px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.scoreboard{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.score{border-radius:18px;padding:18px;color:#fff;position:relative;overflow:hidden}
+.score small{opacity:.84}.score .big{font-size:30px;font-weight:800;line-height:1.15;margin:4px 0 2px}.score .unit{font-size:13.5px;opacity:.9}.score .hint{margin-top:10px;font-size:13px;opacity:.94}
+.score.pi{background:linear-gradient(140deg,#4b5563,#111827)}.score.rpi{background:linear-gradient(140deg,#0f766e,#134e4a)}.score.blood{background:linear-gradient(140deg,#dc2626,#7f1d1d)}
+.callout{border-left:4px solid var(--blood);background:#fff5f3;padding:12px 16px;border-radius:12px;font-size:14px;margin:14px 0}
+.callout.blue{border-color:#0d9488;background:#f0fdfa}.callout.yellow{border-color:#d97706;background:#fffbeb}.callout.purple{border-color:#7c3aed;background:#f5f3ff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid2{display:grid;grid-template-columns:1.12fr .88fr;gap:18px}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;background:#f1e7db;color:#5b4638;margin:0 4px 4px 0}
+.tag.good{background:#dcfce7;color:#166534}.tag.warn{background:#fef3c7;color:#92400e}.tag.bad{background:#fee2e2;color:#991b1b}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em;background:#fbf6ef;position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;max-height:520px}
+.tbl th,.tbl td{padding:8px 9px}.tbl tr:last-child td{border-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:13px;color:var(--muted);margin:8px 0 12px}
+.legend b{display:inline-flex;align-items:center;gap:6px;color:var(--ink)} .legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 22px}
+.m-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fffdf9}
+.m-title{font-weight:700;font-size:13.5px;margin-bottom:8px}
+.bars{display:grid;gap:5px}
+.bar-row{display:flex;align-items:center;gap:8px}
+.bar-name{width:40px;font-size:12px;color:var(--muted);text-align:right;flex:none}
+.track{flex:1;height:15px;background:#efe7dc;border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px;min-width:3px}.fill.pi{background:var(--pi)}.fill.rpi{background:var(--rpi)}.fill.blood{background:var(--blood)}
+.bar-val{width:92px;text-align:right;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.jobs{display:grid;grid-template-columns:1fr;gap:14px}
+.job-card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fffdf9}
+.job-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.job-nums{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.job-nums b{color:var(--ink)}
+.job-card p{margin:6px 0;font-size:14px}
+.job-card .k{font-weight:700;color:#4a3128}
+.job-card .why{background:#fbf6ef;border-radius:10px;padding:8px 11px;border-left:3px solid #d4a373}
+.anchor{scroll-margin-top:16px}
+code{background:#f1e8dd;border-radius:5px;padding:1px 5px;font-size:.9em;word-break:break-word}
+pre{background:#241c18;color:#f6e9dd;border-radius:12px;padding:13px 15px;overflow:auto;font-size:12.5px;line-height:1.55}
+pre code{background:none;padding:0;color:inherit}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fffdf9;margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+.deep{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fffdf9;margin-top:14px}
+.deep h3{margin:0 0 6px;font-size:17px}.deep p,.deep li{font-size:14px}.deep ul{margin:6px 0 0 18px;padding:0}
+.kv{font-variant-numeric:tabular-nums;font-weight:700}
+.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:28px}
+@media(max-width:920px){.scoreboard,.grid3,.grid2,.metrics{grid-template-columns:1fr}.job-head{align-items:flex-start}}
+@media(max-width:640px){
+  .wrap{padding:0 12px 56px}
+  .hero{padding:34px 16px 26px;border-radius:0 0 24px 24px}
+  .hero p{font-size:14.5px}
+  .hero .meta{gap:6px}
+  .pill{font-size:11.5px;padding:5px 9px}
+  .toc{gap:6px}
+  .toc a{font-size:12px;padding:5px 10px}
+  section{margin-top:18px}
+  .card{padding:16px 12px;border-radius:16px}
+  h2{font-size:21px;gap:7px}
+  h3{font-size:16px;margin:18px 0 8px}
+  .callout{padding:11px 12px;font-size:13.5px;overflow-wrap:anywhere}
+  .score{padding:15px;border-radius:15px}
+  .score .big{font-size:25px}
+  .score .hint{font-size:12.5px}
+  .m-card{padding:10px 10px}
+  .bar-name{width:34px;font-size:11px}
+  .bar-val{width:78px;font-size:11.5px}
+  .job-card{padding:13px 12px;border-radius:14px}
+  .job-head{gap:5px}
+  .job-card p,.job-card .why{font-size:13.5px}
+  .job-card .why{padding:8px 9px}
+  .job-nums{font-size:12px}
+  .deep{padding:13px 12px;border-radius:14px}
+  .deep p,.deep li{font-size:13.5px}
+  .deep ul{margin-left:16px}
+  li{overflow-wrap:anywhere}
+  p,td,th{overflow-wrap:anywhere}
+  code{font-size:12px;overflow-wrap:anywhere;word-break:break-word}
+  pre{font-size:11.5px;padding:10px 11px;margin:8px 0;max-width:100%;white-space:pre;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  pre code{white-space:pre}
+  .table-wrap{max-width:100%;height:auto}
+  table{font-size:12.5px}
+  th,td{padding:7px 7px}
+  .tbl th,.tbl td{padding:6px 6px}
+  /* 表格转为卡片式，避免横向滚动才能看全 */
+  #rigor .tbl, #rigor .tbl tbody, #rigor .tbl tr, #rigor .tbl td,
+  #rigor .tbl td:first-child{font-weight:700;color:#4a3128}
+  #rigor .tbl td:nth-child(2)::before{content:"做法：";font-weight:700;color:var(--muted)}
+  #rigor .tbl td:nth-child(3)::before{content:"结果：";font-weight:700;color:var(--muted)}
+  /* 真模型表格手机保留横向滚动（8 列数字较宽） */
+  #real .table-wrap{-webkit-overflow-scrolling:touch;position:relative}
+  #real .table-wrap::after{content:"← 左右滑动查看完整表格 →";display:block;position:sticky;left:0;width:100%;text-align:center;font-size:11px;color:var(--muted);padding:4px 0;background:#fffdf9;border-top:1px solid var(--line)}
+  #real table{min-width:620px}
+  details summary{font-size:13.5px}
+  .deep pre, pre{overflow-wrap:normal}
+  .grid2 > *{min-width:0}
+  #real details{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #real details .tbl{min-width:0;width:100%}
+  .footer{padding:0 8px}
+}
+@media(max-width:380px){
+  .wrap{padding:0 8px 44px}
+  .card{padding:13px 10px}
+  .score .big{font-size:22px}
+  .bar-val{width:70px;font-size:11px}
+  .bar-name{width:30px}
+}
+.callout.dispute{border-left-color:#dc2626;background:#fef2f2}.callout.why-deep{border-left-color:#0d9488;background:#f0fdfa}.callout.why-deep p{margin:6px 0;font-size:13.5px}
+</style></head>
+<body>
+<header class="hero"><div class="hero-inner">
+<div class="eyebrow">Benchmark Report · 2026-12-29 · v2 源码解析版</div>
+<h1>原版 PI vs RPI vs PI Blood<br>横向实测 · 为什么差这么多？</h1>
+<p>在 Intel i5-4210U / 7GB / Ubuntu 26.04 / Node 22 上，<b>1:1 复现 PI Blood 公开的 mock 模型基准</b>（本次 <b>n=15</b>），并增加 <b>Xing4.1-Preview 真模型 5 轮任务测试</b>。三者均无额外第三方插件、统一剥除 codemode、跳过视觉测试。本报告逐项解释 16 个测试到底在测什么，并从源码定位悬殊差距的原因。</p>
+<div class="meta">
+ <span class="pill gold">⚠️ silent 为异议项 · 剔除 https 后 RPI 11 / Blood 10 / PI 2</span>
+ <span class="pill">PI 1.12.0</span><span class="pill">RPI 1.5.0</span><span class="pill">PI Blood 0.1.6-alpha</span>
+ <span class="pill">mock n=15 · 0 次脏环境运行</span><span class="pill">真模型 5 轮 × 3 任务 · 45/45 通过</span>
+</div>
+<nav class="toc"><a href="#verdict">结论</a><a href="#rigor">严谨性确认</a><a href="#jobs">16 个项目解析</a><a href="#job-silent">⚠️ silent 异议说明</a><a href="#real">真模型 Xing</a><a href="#data">数据与方法</a></nav>
+</div></header>
+<div class="wrap">
+
+<section id="verdict" class="card anchor">
+<h2>⚡ 先看结论</h2>
+<div class="scoreboard">
+ <div class="score pi"><small>原版 PI 1.12.0 · Node 22</small><div class="big">生态成熟</div><div class="unit">启动/内存显著更重，但交互功能最完整</div><div class="hint">就绪 522.0ms · 内存 111.5MB · 10 会话 691.8MB</div></div>
+ <div class="score rpi"><small>RPI 1.5.0 · Rust 原生</small><div class="big">综合最均衡</div><div class="unit">启动快、按键快、多会话省、长历史打开最快</div><div class="hint">就绪 31.2ms · 内存 23.7MB · 键延迟 0.84ms</div></div>
+ <div class="score blood"><small>PI Blood 0.1.6-alpha · Blood 原生</small><div class="big">重负载渲染王</div><div class="unit">内存最低、6.9MB 输出最快、120kB 渲染最快</div><div class="hint">就绪 27.2ms · 内存 16.8MB · 6.9MB 输出 110.6ms</div></div>
+</div>
+<div class="grid3" style="margin-top:14px">
+ <div class="callout blue"><b>🏆 单项第一分布（剔除 https 与存在异议项）</b><br>原版 PI <b>2</b> · RPI <b>10</b> · PI Blood <b>10</b><br><small>21 项可比指标，平局各计；<code>silent</code> 已单列异议，不纳入排名；<code>idle/wakeups</code> 因 Linux 主线程口径限制仅作参考。</small></div>
+ <div class="callout yellow"><b>🔎 最关键发现</b><br>最大差距（3×–30×）集中在两类：<b>Node 运行时启动/内存</b>、<b>原生渲染/输出流水线</b>；均不是“插件多少”造成的。RPI 的 2 秒无回答终端探测单列为异议项。</div>
+ <div class="callout purple"><b>⚠️ 一个真实的 RPI 坑</b><br><code>silent</code> 测试 RPI 达 <b>2,034.0ms</b>，是 crossterm 2000ms 阻塞超时；正常终端回答查询时 ready 仅 <b>31.2ms</b>。哑终端/慢链路上会明显卡启动。</div>
+</div>
+<div class="callout" style="margin-top:14px"><b>版本说明：</b>上一版报告基于 n=11；本次按用户要求补齐充分多轮与变量控制：主指标重跑 <b>n=15</b>，真模型加做到 <b>5 轮</b>，并新增逐项含义与源码分析。n=11 原始数据保留用于复跑一致性对比。</div>
+</section>
+
+<section id="rigor" class="card anchor">
+<h2>✅ 测试是否取中位数、是否排除变量、是否多轮？</h2>
+<p class="sub">逐条对照本次实际执行情况。结论：报告中的所有对比数值均取<b>中位数</b>；采用多轮随机顺序 + 预热 + 静置条件；真模型也补到 5 轮。唯一无法通过重复消除的是本机公网到 example.com 的路径噪声（https 项，已明确降权不计入结论）。</p>
+<div class="table-wrap">
+<table class="tbl">
+<tr><th>检查项</th><th>本次实际做法</th><th>结果 / 证据</th></tr>
+<tr><td>是否全部取中位数</td><td>每项先算每个 agent 的每轮值，报告取 <b>median</b>；日志同时打印 Q1–Q3 与 95% bootstrap 倍率区间。未用平均值掩盖院外值。</td><td>报告正文所有数字均为中位数；raw JSON 保留每一轮原始值。</td></tr>
+<tr><td>测试轮数</td><td>主任务 <b>n=15</b>；按原公示方法，昂贵任务的轮数乘 share：silent / stream / flood = <b>8 轮</b>，idle / ten = <b>5 轮</b>（原方法约定，不是漏测）。</td><td>ready/reply/project/resume/open/bash/files/output/https 各 15 轮×3；silent/stream/flood 各 8×3；idle/ten 各 5×3；共 <b>274 次有效计数运行</b>。</td></tr>
+<tr><td>轮次顺序随机化</td><td>每一轮用固定随机种子打乱三者的执行顺序，避免“总是先跑/后跑”的系统偏差。</td><td><code>random.Random(1)</code> + 每轮 <code>random.sample</code>。</td></tr>
+<tr><td>预热</td><td>每个 job 先做一次不计分预热；每个计数运行之前，同一个程序先跑一遍不计分（文件页进内存 / 连接热起来）。</td><td>macOS 原方法为 page cache 而设；Linux 上同样执行。</td></tr>
+<tr><td>排除机器干扰</td><td>每次计数前读取 <code>/proc/stat</code>，等总 CPU 占用低于 30% 才跑；单次最多等 60 秒。</td><td>n=15 运行日志：所有 job <b>loud runs = 0</b>，即每次都在安静机器上运行。</td></tr>
+<tr><td>环境隔离</td><td>每个 agent 使用独立空 HOME/配置目录，独立 <code>TMPDIR</code>；同一 mock HTTP server、同一工作目录、同一 100×30 PTY、同一环境变量。</td><td>无跨 agent 缓存/配置污染；PI 用 Node 22，RPI/Blood 为官方原版二进制。</td></tr>
+<tr><td>复跑一致性</td><td>n=11 与 n=15 两次独立整跑对比方向与量级；报告采用 n=15。</td><td>见表下；所有主要结论方向一致。</td></tr>
+<tr><td>真模型轮数</td><td>3 类任务 × 3 agent × <b>5 轮</b>随机顺序 = 45 次调用；每轮独立临时工作目录、校验输出/文件改动。</td><td><b>45/45 通过</b>；中位数与范围见真模型章节。真实延迟受上游排队主导，不作为程序开销排名。</td></tr>
+<tr><td>已知限制</td><td>① https 项网络噪声过大；② Linux 内存/唤醒口径与 macOS 不同；③ 真模型 PI Blood 因 TLS 1.3-only 需本地中继；④ 视觉测试跳过。</td><td>详见“方法与口径”和真模型章节；原始数据可复核。</td></tr>
+</table>
+</div>
+<div class="callout yellow" style="margin-top:12px"><b>n=11 → n=15 一致性抽样（中位数，PI / RPI / PI Blood）：</b>
+6.9MB 输出 696/282/115 → <b>697.8/282.6/110.6</b> ms；
+120kB 渲染 645/331/196 → <b>647.9/336.7/195.8</b> ms。
+方向完全一致，量级稳定。</div>
+</section>
+
+<section id="jobs" class="card anchor">
+<h2>🧪 16 个项目逐项解析</h2>
+<p class="sub">按原方法使用本地 mock 模型固定输入/输出，分离启动、渲染、工具调用、会话与网络开销。以下每项给出：测什么、为什么这么测、差距来源（含代码证据）。</p>
+<div class="legend"><b><i style="background:var(--pi)"></i>原版 PI</b><b><i style="background:var(--rpi)"></i>RPI</b><b><i style="background:var(--blood)"></i>PI Blood</b><span>柱越短越好；🏆 为该项中位最优</span></div>
+<h3>启动与交互 · 柱状对比</h3>
+<div class="metrics"><div class="m-card"><div class="m-title">冷启动到可输入 (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">522.0</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:6.0%"></div></div><span class="bar-val">31.2</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:5.2%"></div></div><span class="bar-val">27.2 🏆</span></div></div></div><div class="m-card"><div class="m-title">⚠️ 无就绪情况下的终端回答查询 (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:25.2%"></div></div><span class="bar-val">512.2</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:100.0%"></div></div><span class="bar-val">2,034.0</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:6.2%"></div></div><span class="bar-val">125.6 🏆</span></div></div></div><div class="m-card"><div class="m-title">打印一条回复 (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">551.9</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:2.7%"></div></div><span class="bar-val">14.9 🏆</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:3.2%"></div></div><span class="bar-val">17.9</span></div></div></div><div class="m-card"><div class="m-title">50 技能项目回复 (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">596.3</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:4.3%"></div></div><span class="bar-val">25.5 🏆</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:5.6%"></div></div><span class="bar-val">33.2</span></div></div></div><div class="m-card"><div class="m-title">恢复 2000 消息并回复 (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">637.1</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:14.9%"></div></div><span class="bar-val">95.1</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:11.3%"></div></div><span class="bar-val">72.1 🏆</span></div></div></div></div><h3>工具、重负载与会话 · 柱状对比</h3><div class="metrics"><div class="m-card"><div class="m-title">终端打开 2000 消息 (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">944.8</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:10.2%"></div></div><span class="bar-val">96.1 🏆</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:18.9%"></div></div><span class="bar-val">178.8</span></div></div></div><div class="m-card"><div class="m-title">20 次 bash 调用 (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">858.1</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:10.6%"></div></div><span class="bar-val">90.7 🏆</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:11.1%"></div></div><span class="bar-val">95.6</span></div></div></div><div class="m-card"><div class="m-title">10 读 + 10 编辑 (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">782.4</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:8.3%"></div></div><span class="bar-val">65.0 🏆</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:8.7%"></div></div><span class="bar-val">68.1</span></div></div></div><div class="m-card"><div class="m-title">输出 6.9 MB 结果 (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">697.8</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:40.5%"></div></div><span class="bar-val">282.6</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:15.9%"></div></div><span class="bar-val">110.6 🏆</span></div></div></div><div class="m-card"><div class="m-title">一次渲染 120 kB (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">647.9</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:52.0%"></div></div><span class="bar-val">336.7</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:30.2%"></div></div><span class="bar-val">195.8 🏆</span></div></div></div><div class="m-card"><div class="m-title">按键到上屏 (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">2.70</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:31.0%"></div></div><span class="bar-val">0.84 🏆</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:77.5%"></div></div><span class="bar-val">2.10</span></div></div></div></div><h3>内存、流式、空闲与协议 · 柱状对比</h3><div class="metrics"><div class="m-card"><div class="m-title">就绪内存 (MB)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">111.5</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:21.2%"></div></div><span class="bar-val">23.7</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:15.1%"></div></div><span class="bar-val">16.8 🏆</span></div></div></div><div class="m-card"><div class="m-title">2000 消息内存 (MB)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">149.0</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:20.3%"></div></div><span class="bar-val">30.2</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:19.2%"></div></div><span class="bar-val">28.7 🏆</span></div></div></div><div class="m-card"><div class="m-title">10 会话内存 (MB)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">691.8</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:7.0%"></div></div><span class="bar-val">48.6 🏆</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:8.0%"></div></div><span class="bar-val">55.0</span></div></div></div><div class="m-card"><div class="m-title">流式 5s CPU (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:100.0%"></div></div><span class="bar-val">2,930</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:25.9%"></div></div><span class="bar-val">760</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:20.8%"></div></div><span class="bar-val">610 🏆</span></div></div></div><div class="m-card"><div class="m-title">空闲 10s CPU (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:0.0%"></div></div><span class="bar-val">0.00 🏆</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:100.0%"></div></div><span class="bar-val">50.0</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:20.0%"></div></div><span class="bar-val">10.0</span></div></div></div><div class="m-card"><div class="m-title">空闲 10s 唤醒次数</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:9.5%"></div></div><span class="bar-val">2.00</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:0.0%"></div></div><span class="bar-val">0.00 🏆</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:100.0%"></div></div><span class="bar-val">21.0</span></div></div></div><div class="m-card"><div class="m-title">首个请求大小 (kB)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:66.5%"></div></div><span class="bar-val">5.58</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:100.0%"></div></div><span class="bar-val">8.39</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:62.0%"></div></div><span class="bar-val">5.21 🏆</span></div></div></div><div class="m-card"><div class="m-title">20 次 bash 连接数</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:4.8%"></div></div><span class="bar-val">1.00 🏆</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:4.8%"></div></div><span class="bar-val">1.00 🏆</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:100.0%"></div></div><span class="bar-val">21.0</span></div></div></div><div class="m-card"><div class="m-title">被拒绝 HTTPS 请求 (ms)</div><div class="bars"><div class="bar-row"><span class="bar-name">PI</span><div class="track"><div class="fill pi" style="width:81.6%"></div></div><span class="bar-val">2,435.6</span></div><div class="bar-row"><span class="bar-name">RPI</span><div class="track"><div class="fill rpi" style="width:100.0%"></div></div><span class="bar-val">2,984.8</span></div><div class="bar-row"><span class="bar-name">Blood</span><div class="track"><div class="fill blood" style="width:78.7%"></div></div><span class="bar-val">2,349.8 🏆</span></div></div></div></div><div class="callout" style="margin-top:14px"><b>关于 Codemode 两项：</b>为了满足“三者无额外插件”的公平条件，统一禁用了 codemode / subagent（原版 PI 不加载 builtin:codemode，PI Blood 通过 defaultTools 只保留 read/bash/edit/write，RPI 本身不支持 codemode）。因此 <code>Codemode: CPU loop</code> 与 <code>Codemode: 300 tool calls</code> 对三者都没有数据（—），不参与胜负统计。</div><h3>逐项解析（16/16）</h3><div class="jobs"><div class="job-card anchor" id="job-ready"><div class="job-head"><h4>1. Ready to type（启动到可输入）</h4><div class="job-nums">PI 522.0ms · RPI 31.2ms · Blood 27.2ms（内存 111.5/23.7/16.8 MB）</div></div><p><span class="k">测什么：</span>启动 TUI，等到用户按下的第一个字符真正回显到屏幕，记录耗时；随后测 40 次按键延迟。</p><p><span class="k">为什么这么测：</span>这是用户打开 agent 时最直接的“打开就能打字”体感。</p><p class="why"><span class="k">差距来源：</span>≈ 500ms vs 30ms 的差距不是插件，而是运行时：原版 PI 是 Node 22 + V8 + JS 模块加载；RPI / PI Blood 都是原生静态二进制。补充实测 `--version` 仅启动耗时：PI 386ms、RPI 3.8ms、Blood 3.3ms。</p></div><div class="silent-wrap"><div class="job-card anchor" id="job-silent"><div class="job-head"><h4>2. ⚠️ 无就绪情况下的… / Ready，terminal answers no queries（终端不回答查询）</h4><div class="job-nums">PI 512.2ms · RPI 2,034.0ms · Blood 125.6ms</div></div><p><span class="k">测什么：</span>同样启动 TUI，但测试 PTY 故意不回应终端能力/颜色查询（OSC 10/11/4、DA1、kitty ?u），直到第一个输入被画出。</p><p><span class="k">为什么这么测：</span>模拟哑终端、慢终端、tmux/ssh 异常；考验启动流程是否有“等待终端回复”的阻塞超时。</p><p class="why"><span class="k">差距来源：</span>RPI 的 2.03s 不是普遍启动慢，而是 crossterm 的键盘协议探测把“无回应”当作 2 秒超时：`crates/rpi-tui/src/terminal.rs:419` → `supports_keyboard_enhancement()` → crossterm `poll_internal(Some(2000ms))`。正常终端立刻回答，所以 ready 只有 31ms。PI 把颜色查询放后台/100ms 超时，首屏 512ms；Blood 启动先等最多 100ms（`src/tui.blood:3363`），然后渲染，125ms。</p></div><div class="callout dispute"><b>⚠️ 异议项 / 存在争议：</b>本项 RPI 的 2,034ms <b>不是</b>常规启动或交互性能，而是“终端不回答终端能力查询”时的固定超时；不应据此判断 RPI 在真实交互式终端下的启动速度。正常终端回答查询时，RPI 的 ready 仅 <b>31ms</b>。</div>
+<div class="callout why-deep"><b>代码级原因（RPI 为什么慢到 ~2 秒）：</b>
+<p>启动链路：<code>ProcessTerminal::start()</code> → <code>enable_keyboard_protocol(|| cterm::supports_keyboard_enhancement().unwrap_or(false))</code>（<code>crates/rpi-tui/src/terminal.rs:419</code>）→ crossterm 0.27 <code>poll_internal(Some(Duration::from_millis(2000)), ...)</code>（<code>crossterm-0.27.0/src/terminal/sys/unix.rs:163</code>）。当 PTY 不回答 DA1 / Kitty <code>?u</code> 查询时，poll 一直阻塞到 <b>2000ms 超时</b>才继续画首帧。</p>
+<p>对照：PI 异步发查询、不阻塞首帧，因此仍是 Node 启动约 <b>512ms</b>；PI Blood 在 <code>src/tui.blood:3363</code> 将颜色查询等待封顶为 <code>now + 100000000</code>（100ms），故 <b>125ms</b>。手工复现：同一 RPI 二进制，回答查询终端 <b>28ms</b> 出现键入回显；不回答终端 <b>2030ms</b> 才出现。影响场景：tmux/ssh / 哑终端 / CI PTY；建议 RPI 改为后台探测或 100–200ms 超时。</p></div></div><div class="job-card anchor" id="job-reply"><div class="job-head"><h4>3. Print a reply（打印一条回复）</h4><div class="job-nums">PI 551.9ms · RPI 14.9ms · Blood 17.9ms</div></div><p><span class="k">测什么：</span>`-p hi` 单次运行：启动、向本地 mock 模型发一次请求、接收 SSE、打印回复并退出；同时记录请求字节数。</p><p><span class="k">为什么这么测：</span>非交互/脚本调用一次的成本，以及每轮上下文开销。</p><p class="why"><span class="k">差距来源：</span>PI 552ms（Node 冷启动占绝大部分，CPU 705ms 其中 386ms 光启动）；RPI 14.9ms、Blood 17.9ms，相差 3ms 内。请求大小 Blood 5.21kB &lt; PI 5.58kB &lt; RPI 8.39kB，因为 RPI 默认多出 docs/durable 两个内建工具与更长提示。</p></div><div class="job-card anchor" id="job-project"><div class="job-head"><h4>4. Print a reply in a project with rules and 50 skills（50 技能 + 规则）</h4><div class="job-nums">PI 596.3ms · RPI 25.5ms · Blood 33.2ms</div></div><p><span class="k">测什么：</span>在含 `AGENTS.md` 规则（约 200 行）与 50 个 skill 的 git 仓库中运行 `-p hi`，并断言模型请求包含规则与 skill-49。</p><p><span class="k">为什么这么测：</span>衡量项目发现、规则/技能加载和系统提示拼装成本。</p><p class="why"><span class="k">差距来源：</span>PI 596ms；RPI 25.5ms 反而快于 Blood 33.2ms（差 7.7ms）。RPI 请求更大（24.4kB vs 21.3kB）仍略快，说明这点差距主要来自发现/加载路径的小开销，而非模型输入体积。两者都比 PI 快约 18–24 倍。</p></div><div class="job-card anchor" id="job-resume"><div class="job-head"><h4>5. Print a reply after 2,000 messages（恢复 2000 条消息）</h4><div class="job-nums">PI 637.1ms · RPI 95.1ms · Blood 72.1ms</div></div><p><span class="k">测什么：</span>从磁盘加载一个 2000 条消息的会话，发 `-p hi`，并断言发送给模型的 messages 有 2001 条。</p><p><span class="k">为什么这么测：</span>长会话恢复、上下文准备和序列化成本；这是日常 resume 的固定开销。</p><p class="why"><span class="k">差距来源：</span>Blood 72ms 最快（CPU 73ms），RPI 95ms（CPU 95ms），PI 637ms（CPU 902ms，峰值 117MB）。Blood 用紧凑的原生逐行 JSON 解析和字符串切片，RPI 加载更“重”（类型化解码、状态归约、SHA-256 摘要等，`crates/rpi-harness/src/session/jsonl/storage.rs`），但仍远快于 Node。</p></div><div class="job-card anchor" id="job-open"><div class="job-head"><h4>6. Open 2,000 messages in the terminal（打开 2000 条消息）</h4><div class="job-nums">PI 944.8ms · RPI 96.1ms · Blood 178.8ms（首屏 534.1/82.8/61.9）</div></div><p><span class="k">测什么：</span>以该 2000 条消息的会话启动 TUI，并测量“按键被画出”且最后一条 `answer 1999` 出现在屏幕上所需时间。</p><p><span class="k">为什么这么测：</span>不仅加载数据，还要把长历史画进 100×30 终端；这是用户 resume 后等的实际时间。</p><p class="why"><span class="k">差距来源：</span>RPI 96ms 总时间最快；Blood 虽然 62ms 就先画出按键（解析很快），却到 179ms 才把 2000 条全部渲染完 → 渲染阶段多耗 ~116ms；RPI 首屏 83ms、总 96ms，说明渲染/排版只耗 ~13ms。PI 945ms + 149MB。内存：Blood 28.7MB ≈ RPI 30.2MB ≪ PI 149MB。</p></div><div class="job-card anchor" id="job-bash"><div class="job-head"><h4>7. 20 bash calls（20 次 bash 工具调用）</h4><div class="job-nums">PI 858.1ms · RPI 90.7ms · Blood 95.6ms（连接数 1.00/1.00/21.0）</div></div><p><span class="k">测什么：</span>mock 模型连续发出 20 个 `bash {command: echo out-i}`，断言 20 个结果正确，并统计 HTTP 连接数。</p><p><span class="k">为什么这么测：</span>工具调用往返、子进程创建、结果回传和协议连接复用。</p><p class="why"><span class="k">差距来源：</span>RPI 90.7ms、Blood 95.6ms，差距 4.9ms；PI 858ms。Blood 每次模型请求新建连接（20 次工具调用共 21 个连接；`src/provider.blood:427` 每次 `defer http.HttpStream.close`），RPI 用连接池只需 1 个；但本机 loopback 上每连接成本很小，Blood CPU 甚至略低（87.8 vs 90.8ms）。真实公网下 21 次建连/TLS 可能被放大。</p></div><div class="job-card anchor" id="job-files"><div class="job-head"><h4>8. 10 reads and 10 edits（10 次读 + 10 次编辑）</h4><div class="job-nums">PI 782.4ms · RPI 65.0ms · Blood 68.1ms</div></div><p><span class="k">测什么：</span>对 10 个 200 行文件先 read 再 edit，断言每个编辑结果正确且读到第 199 行。</p><p><span class="k">为什么这么测：</span>文件工具 schema 校验、读取、精确替换与多轮工具往返。</p><p class="why"><span class="k">差距来源：</span>RPI 65.0ms、Blood 68.1ms，几乎打平（PI 782ms）。CPU：Blood 57.8ms &lt; RPI 61.2ms。差距主要仍是原生 Rust vs Node，不是某家文件实现有问题。</p></div><div class="job-card anchor" id="job-output"><div class="job-head"><h4>9. A command that prints 6.9 MB（大命令输出）</h4><div class="job-nums">PI 697.8ms · RPI 282.6ms · Blood 110.6ms（CPU 949.4/324.8/135.1）</div></div><p><span class="k">测什么：</span>运行 `seq 1 1000000`（约 6.9MB 文本），工具会把给模型的结果截断到 2000 行 / 50KB，并测量整个运行到请求完成。</p><p><span class="k">为什么这么测：</span>真实开发里跑测试/构建/日志会产生巨大 stdout；考验流式读取、截断、保存完整输出文件的内存与 CPU 效率。</p><p class="why"><span class="k">差距来源：</span>Blood 110.6ms / CPU 135ms；RPI 282.6ms / CPU 325ms；PI 698ms / CPU 949ms。RPI 的差距主要来自每块 8KB stdout 都做 `sanitize_and_strip_cr` 逐字符扫描 + `.replace(&quot;\r&quot;,&quot;&quot;)`，并在 `shell_output.rs:262-269` 每块都调用 `create_progress()` → `truncate_tail(100KB)` + clone；6.9MB 约 850 块，反复扫描/复制尾部 100KB。Blood 的 `Output.add` 用字节滚动尾缓冲，超过 200KB 才 `drop_front` 一次（`src/bash.blood:115-121,181-200`）。这是算法级常数差异，不是 Perl/Python 式语言魔法。</p></div><div class="job-card anchor" id="job-loop"><div class="job-head"><h4>10. Codemode: CPU loop（跳过）</h4><div class="job-nums">三者均未测（统一无 codemode）</div></div><p><span class="k">测什么：</span>原本衡量 codemode 中 2000 万次循环脚本的 CPU；依赖可执行 JS 的 codemode 工具。</p><p><span class="k">为什么这么测：</span>评估“模型写脚本调用工具”模式下的执行开销。</p><p class="why"><span class="k">差距来源：</span>为满足“三者无额外插件”，统一禁用/不加载 codemode。因此三者均标为不可测（—），不参与胜负统计；不是某一家实际得分为 0。</p></div><div class="job-card anchor" id="job-calls"><div class="job-head"><h4>11. Codemode: 300 tool calls（跳过）</h4><div class="job-nums">三者均未测（统一无 codemode）</div></div><p><span class="k">测什么：</span>原本在 codemode 中循环 300 次 read 工具调用；同样依赖 codemode。</p><p><span class="k">为什么这么测：</span>评估工具批处理/脚本循环的收益。</p><p class="why"><span class="k">差距来源：</span>同上，统一缺失，不测；本报告不将这两项算作任何一家的失败。</p></div><div class="job-card anchor" id="job-stream"><div class="job-head"><h4>12. Stream an answer for 5 s（流式 5 秒）</h4><div class="job-nums">CPU 2,930/760/610ms · 末字节到屏 30.5/8.52/11.3ms</div></div><p><span class="k">测什么：</span>mock 模型以每秒 100 个 delta（每个 12 字符 Markdown，共 500 个）流式输出 5 秒，再让用户按键，测流式期间 CPU、末字节到屏延迟、按键延迟与峰值内存。</p><p><span class="k">为什么这么测：</span>模拟真实模型逐 token 输出的长回答；考察 UI 重排频率、事件循环、渲染缓存与输入抢占。</p><p class="why"><span class="k">差距来源：</span>5 秒流式 CPU：Blood 610ms、RPI 760ms、PI 2930ms。末 delta 到屏：RPI 8.5ms、Blood 11.3ms、PI 30.5ms。但在流式过程中打字时的 p95 慢键延迟：Blood 4.98ms &lt; PI 7.85ms &lt; RPI 16.47ms —— RPI 的中位键延迟低（2.57ms），长尾却比 Blood 慢。峰值内存 Blood 20.1MB、RPI 32.6MB、PI 140.5MB。</p></div><div class="job-card anchor" id="job-flood"><div class="job-head"><h4>13. Draw a 120 kB answer that arrives at once（一次性 120kB）</h4><div class="job-nums">PI 647.9ms · RPI 336.7ms · Blood 195.8ms（CPU 1,050/620/175）</div></div><p><span class="k">测什么：</span>mock 模型立刻发送 10,000 个 delta 组成 120kB Markdown（含标题/加粗/代码/列表），测从收到到画完的时间、CPU 与峰值内存。</p><p><span class="k">为什么这么测：</span>模拟长回答/日志粘贴一次性涌入；考验 Markdown 解析、换行、语法高亮、内存分配。</p><p class="why"><span class="k">差距来源：</span>Blood 196ms / CPU 175ms / 24.1MB；RPI 337ms / CPU 620ms / 67.9MB；PI 648ms / CPU 1050ms / 156.8MB。PI 是 JS 渲染器 + V8 GC；Blood 是 459 行紧凑原生渲染器；RPI 的 `markdown.rs` 1664 行、功能更全（Mermaid、表格、可增量缓存等），每帧重建的开销和临时 String 分配更多（峰值 68MB vs 24MB）。未做 perf 火焰图，这是源码结构 + CPU 实测的对应解释。</p></div><div class="job-card anchor" id="job-idle"><div class="job-head"><h4>14. Idle for 10 s（空闲 10 秒）</h4><div class="job-nums">CPU 0.00/50.0/10.0ms · 唤醒 2.00/0.00/21.0</div></div><p><span class="k">测什么：</span>TUI 就绪后静置 10 秒，测期间 CPU 时间和上下文切换次数（唤醒）。</p><p><span class="k">为什么这么测：</span>考察后台定时器、重绘轮询对笔记本电池/系统负载的长期影响。</p><p class="why"><span class="k">差距来源：</span>PI：CPU 0ms（10ms tick 以下）、2 次唤醒；Blood：10ms、21 次唤醒（主循环每 500ms 最多一次 poll，`src/tui.blood:3465` 的 `due ?? 500`）；RPI：50ms、0 次唤醒（但 Linux port 只统计主线程 `/proc/pid/status` 的 ctxt switches，多线程 tokio worker 的唤醒未计入，所以 0 不可与单线程直接比较）。绝对量都很小，但 Blood 的 2Hz 轮询比 PI 更“醒”。</p></div><div class="job-card anchor" id="job-ten"><div class="job-head"><h4>15. 10 open sessions（10 个同时打开的会话）</h4><div class="job-nums">PI 691.8MB · RPI 48.6MB · Blood 55.0MB</div></div><p><span class="k">测什么：</span>同时启动 10 个 TUI 会话（各自独立进程/窗口），等全部就绪后统计总内存。</p><p><span class="k">为什么这么测：</span>考察多项目/多终端并行时的内存可扩展性。</p><p class="why"><span class="k">差距来源：</span>PI 691.8MB、RPI 48.6MB、Blood 55.0MB。Blood 单会话最省（16.8MB），但多会话增长到约 3.8MB/额外会话，RPI 约 2.5MB/会话，因此在 10 会话总量上 RPI 反超；PI 约 58MB/会话（每个 Node 进程独立 V8 堆）。</p></div><div class="job-card anchor" id="job-https"><div class="job-head"><h4>16. One rejected HTTPS request（被拒绝的 HTTPS 请求）</h4><div class="job-nums">PI 2,435.6ms · RPI 2,984.8ms · Blood 2,349.8ms ⚠️网络噪声大</div></div><p><span class="k">测什么：</span>发起一次到 https://example.com 的 HTTPS 请求（正常返回 405），测到进程结束时间、CPU 与内存；测 TLS/HTTP 错误路径。</p><p><span class="k">为什么这么测：</span>模拟网络请求的握手与失败处理开销。</p><p class="why"><span class="k">差距来源：</span>本机结果受网络强烈干扰：PI 中位 2436ms（范围 1142–4716）、RPI 2985ms（558–31341）、Blood 2350ms（574–8155）。范围跨数量级，CV 极高，因此**不应用于排名**（本报告照原方法保留数据，但结论中标注噪声；排除该项时 RPI 11 / Blood 10 / PI 2 项第一）。可比较的是 CPU：RPI 26.7ms、Blood 54.4ms、PI 800ms。另有独立的真实 TeleAI TLS 1.3 兼容性发现见真模型一节。</p></div></div></section>
+<section id="real" class="card anchor">
+<h2>🤖 真模型实测 · Xing4.1-Preview（5 轮）</h2>
+<p class="sub">模型配置与 API Key 完全取自本机 RPI 的 <code>~/.rpi/agent/models.json</code>：provider teleai、baseUrl <code>https://api-maas.teleai.com.cn</code>、api anthropic-messages、model <code>Xing4.1-Preview</code>、thinking=medium。三个 agent 使用独立空 HOME，每轮临时工作目录，随机顺序执行；任务输出/文件改动都做断言。</p>
+<div class="callout"><b>⚠️ PI Blood + TeleAI 的真实兼容性发现（重要）：</b>Blood 二进制内置的 TLS 实现只启用 <b>TLS 1.3 专属 cipher suite</b>（TLS_AES_128_GCM_SHA256 等，0x1301/0x1302/0x1303），而 <code>api-maas.teleai.com.cn</code> 当前只接受 <b>TLS 1.2</b>，直接连接失败：<code>tls handshake: Error.Alert { code: 40, at: Phase.ServerHello }</code>。Blood 也不读取 <code>SSL_CERT_FILE</code>（只读系统 CA）。为保证同一模型、同一 API Key 公平测试，真模型测试时仅将 PI Blood 的 baseUrl 指向本机 <code>127.0.0.1:18445</code> HTTP→HTTPS 中继（转发到原端点，语义/模型/Key 相同）；PI 和 RPI 直连 HTTPS。该中继只在真模型测试期间存在，mock 基准不经过 TLS 不受影响。</div>
+<div class="table-wrap" style="max-height:none"><table class="tbl">
+<tr><th>任务（验证点）</th><th>代理</th><th class="num">中位 (ms)</th><th class="num">范围 (ms)</th><th class="num">通过</th><th>每轮原始值 (ms)</th></tr>
+<tr><td rowspan=3><b>回复 OK</b></td><td><b>原版 PI</b></td><td class="num">1,106.4</td><td class="num">1,057.8–1,459.4</td><td class="num">5/5</td><td>1058, 1139, 1106, 1459, 1075</td></tr><tr><td><b>RPI</b></td><td class="num">713.7</td><td class="num">629.7–1,812.4</td><td class="num">5/5</td><td>714, 702, 937, 630, 1812</td></tr><tr><td><b>PI Blood</b></td><td class="num">583.4</td><td class="num">534.8–607.9</td><td class="num">5/5</td><td>608, 583, 541, 535, 594</td></tr><tr><td rowspan=3><b>bash 求 1..10 和 → 55</b></td><td><b>原版 PI</b></td><td class="num">1,786.3</td><td class="num">1,680.1–2,658.3</td><td class="num">5/5</td><td>2062, 1680, 1758, 1786, 2658</td></tr><tr><td><b>RPI</b></td><td class="num">1,585.2</td><td class="num">1,434.8–3,166.9</td><td class="num">5/5</td><td>1782, 1585, 3167, 1523, 1435</td></tr><tr><td><b>PI Blood</b></td><td class="num">1,471.5</td><td class="num">1,214.2–1,901.8</td><td class="num">5/5</td><td>1214, 1472, 1715, 1415, 1902</td></tr><tr><td rowspan=3><b>修复 bug.py 并打印 PASS</b></td><td><b>原版 PI</b></td><td class="num">3,632.6</td><td class="num">3,106.1–4,265.2</td><td class="num">5/5</td><td>3633, 3975, 4265, 3476, 3106</td></tr><tr><td><b>RPI</b></td><td class="num">3,518.8</td><td class="num">2,872.6–8,089.5</td><td class="num">5/5</td><td>4807, 3464, 3519, 2873, 8090</td></tr><tr><td><b>PI Blood</b></td><td class="num">3,221.1</td><td class="num">2,982.9–73,079</td><td class="num">5/5</td><td>4197, 3221, 2983, 73079, 3062</td></tr></table></div>
+<p class="sub" style="margin-top:10px"><b>解读：</b>45/45 全部完成且结果正确（tool 返回 55，edit 后运行 python3 bug.py 输出 PASS）。中位耗时 PI > RPI > Blood 在三个任务都成立，但真实模型耗时主要由上游排队/网络决定，方差大于程序开销；PI Blood 有一次 edit 73 秒异常值，PI 有 15.6s 等，不能据此断言一般速度。真模型结果用于<b>可用性/兼容性验证</b>，速度结论仍以 mock 基准为准。</p>
+<details><summary>展开真模型 5 轮原始时间（按轮）</summary><table class="tbl"><tr><th>任务</th><th>代理</th><th>各轮 ms</th></tr><tr><td>回复 OK</td><td>原版 PI</td><td>1058, 1139, 1106, 1459, 1075</td></tr><tr><td>回复 OK</td><td>RPI</td><td>714, 702, 937, 630, 1812</td></tr><tr><td>回复 OK</td><td>PI Blood</td><td>608, 583, 541, 535, 594</td></tr><tr><td>bash 求 1..10 和 → 55</td><td>原版 PI</td><td>2062, 1680, 1758, 1786, 2658</td></tr><tr><td>bash 求 1..10 和 → 55</td><td>RPI</td><td>1782, 1585, 3167, 1523, 1435</td></tr><tr><td>bash 求 1..10 和 → 55</td><td>PI Blood</td><td>1214, 1472, 1715, 1415, 1902</td></tr><tr><td>修复 bug.py 并打印 PASS</td><td>原版 PI</td><td>3633, 3975, 4265, 3476, 3106</td></tr><tr><td>修复 bug.py 并打印 PASS</td><td>RPI</td><td>4807, 3464, 3519, 2873, 8090</td></tr><tr><td>修复 bug.py 并打印 PASS</td><td>PI Blood</td><td>4197, 3221, 2983, 73079, 3062</td></tr></table></details>
+</section>
+
+<section id="data" class="card anchor">
+<h2>📦 方法、口径与原始数据</h2>
+<div class="grid2">
+<div>
+<h3>插件与公平性</h3>
+<ul>
+<li><b>原版 PI 1.12.0</b>：npm 包 + Node 22.24.0，空 HOME，不加载扩展/codemode。</li>
+<li><b>RPI 1.5.0</b>：官方 Linux x86_64 二进制，空 HOME，无第三方扩展；6 个内建工具，不支持 codemode。</li>
+<li><b>PI Blood 0.1.6-alpha</b>：官方 Linux x86_64 二进制，空 HOME；通过 <code>settings.json</code> 的 <code>defaultTools:["read","bash","edit","write"]</code> 剥离内置 codemode/subagent，使请求只剩 4 个核心工具；其他内置能力（goal/modes/theme/tps）无法从二进制剥离，但经验证对模型请求的 tools/system prompt 无影响。</li>
+<li><b>三者均无额外插件、无 MCP、跳过视觉/图片测试</b>；统一 codemode 关闭，因此两项 codemode 不计分。</li>
+</ul>
+<h3>测量口径（Linux 移植差异）</h3>
+<ul>
+<li>基于 PI Blood 仓库 <code>bench/compare.py</code> 1:1 移植到 Linux（<code>report/compare_linux.py</code>）。</li>
+<li>CPU：<code>/proc/&lt;pid&gt;/stat</code> utime+stime（10ms tick）与 wait4 rusage；内存：当前用 smaps_rollup PSS，峰值用 VmHWM / ru_maxrss；wakeups：<code>/proc/&lt;pid&gt;/status</code> 的 ctxt switches（注意：这是<b>主线程</b>口径，多线程 RPI 的 worker 唤醒会漏计，故 idle wakeups 只作参考）；page-ins：minflt+majflt。</li>
+<li>原版 macOS 用 phys_footprint；Linux 没有同口径的进程总和 footprint，且多线程线程栈/共享页核算不同，内存数值只做本机三者相对比较，不要和作者 Mac 绝对值对比。</li>
+<li>时间统计：每轮中位数 + log 中 Q1–Q3 + 95% bootstrap 倍率区间；每轮前预热、随机顺序、quiet 等待（&lt;30% 总 CPU，最多 60s），本次全部 job <b>loud runs=0</b>。</li>
+<li>每项样本数：主任务 15；silent/stream/flood 8；idle/ten 5（原方法 share 0.5/0.35）。代码中 <code>-n 15</code> 的轮数公式 max(min(3,n), round(n*share))。</li>
+<li>https 项受本机公网路径影响，已标注不用于排名。</li>
+</ul>
+</div>
+<div>
+<h3>本轮数据文件（全部已保存）</h3>
+<ul>
+<li><b>mock n=15 原始 JSON</b>：<code>~/pi-blood-bench/report/raw_mock_bench_n15.json</code><br><small>含 16 job × 每轮原始数值、失败、静置等待、环境信息</small></li>
+<li><b>mock n=11 原始 JSON</b>：<code>~/pi-blood-bench/report/raw_mock_bench_n11.json</code></li>
+<li><b>真模型 5 轮原始 JSON</b>：<code>~/pi-blood-bench/report/raw_real_xing5.json</code></li>
+<li><b>真模型脚本</b>：<code>~/pi-blood-bench/report/run_real.py</code></li>
+<li><b>Linux 移植版基准脚本</b>：<code>~/pi-blood-bench/report/compare_linux.py</code><br><small>源自 arhen/pi-blood <code>bench/compare.py</code>，仅替换测量层与三侧配置</small></li>
+<li><b>运行日志</b>：<code>~/pi-blood-bench/report/bench_run15.log</code>（含每项中位数、四分位、倍率 95% CI）</li>
+<li><b>工作目录</b>：<code>~/pi-blood-bench/</code>（下载的 PI/RPI/Blood 二进制、Node 22、npm PI、测试原始输出）</li>
+<li><b>版本</b>：PI 1.12.0 · RPI rpi 1.5.0 · PI Blood 0.1.6-alpha · Node v22.24.0</li>
+</ul>
+<h3>怎么复现</h3>
+<pre><code>cd ~/pi-blood-bench
+python3 -I bench/compare_linux.py -n 15 --https https://example.com -o raw.json
+# 真模型（需本机 127.0.0.1:18445 HTTP→HTTPS 中继给 Blood）
+python3 real/run_real.py 5 real/raw_real_5.json</code></pre>
+<h3>一句话建议</h3>
+<p>想要<b>最均衡的日常交互、按键响应、多会话/长历史</b> → RPI 1.5.0；<br>想要<b>极限轻量、最低单会话内存、超大输出/长 Markdown 渲染</b> → PI Blood 0.1.6-alpha（注意 TLS 1.3-only 与哑终端 100ms 等待，及无连接池）；<br>需要<b>最完整扩展生态与功能覆盖</b>且不介意 Node 启动/内存成本 → 原版 PI 1.12.0。</p>
+</div>
+</div>
+</section>
+<div class="footer">Generated by RPI · 2026-12-29 · mock n=15 (274 counted runs, 0 loud runs) + Xing4.1-Preview real-model 5×3×3=45 calls · raw data in ~/pi-blood-bench/report/</div>
+</div>
+</body></html>
