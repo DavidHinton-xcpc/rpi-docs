@@ -28,7 +28,7 @@ ap.add_argument("-s", default="")
 ap.add_argument("-o", default="")
 ap.add_argument("--https", default="")
 opt = ap.parse_args()
-DIR = os.environ.get("BENCH_DIR", "/home/xiachen/pi-blood-bench")
+DIR = os.environ.get("BENCH_DIR", "~/pi-blood-bench")
 CODEMODE = ["-e", "builtin:codemode", "--tools", "+codemode"]
 MODEL, SPLIT = ["--model", "mock/bench-model"], ["--provider", "mock", "--model", "bench-model"]
 # Linux port for the requested three-way comparison: original pi (npm on Node 22),

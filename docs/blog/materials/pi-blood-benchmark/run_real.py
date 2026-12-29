@@ -4,13 +4,13 @@ Same model config + api key as ~/.rpi/agent/models.json. pi-blood needs a local 
 relay because Blood's TLS stack only speaks TLS 1.3 and the TeleAI endpoint rejects TLS 1.3."""
 import json, os, random, re, shutil, statistics, subprocess, sys, tempfile, time
 
-BASE = '/home/xiachen/pi-blood-bench'
+BASE = '~/pi-blood-bench'
 SIDES = {
     'pi': dict(bin=BASE+'/pi-npm/node_modules/.bin/pi', conf='.pi/agent', env_path=BASE+'/node22/bin:'+os.environ['PATH']),
     'pi-blood': dict(bin=BASE+'/bin/pi-blood/pi-blood', conf='.pi-blood', env_path=os.environ['PATH']),
     'rpi': dict(bin=BASE+'/bin/rpi/rpi', conf='.rpi/agent', env_path=os.environ['PATH']),
 }
-HOME_ROOT = '/home/xiachen/pi-blood-bench/real/homes'
+HOME_ROOT = '~/pi-blood-bench/real/homes'
 for n, s in SIDES.items():
     h = os.path.join(HOME_ROOT, n)
     conf = os.path.join(h, s['conf'])
