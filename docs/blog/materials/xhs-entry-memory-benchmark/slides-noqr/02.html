@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:1080px;height:1440px;overflow:hidden;background:#f4f1e9;}
+body{font-family:"Noto Sans CJK SC","Noto Sans","DejaVu Sans",sans-serif;color:#101113;-webkit-font-smoothing:antialiased;}
+.slide{position:relative;width:1080px;height:1440px;padding:44px 60px 30px;overflow:hidden;background:#f4f1e9;display:flex;flex-direction:column;}
+.slide:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(16,17,19,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(16,17,19,.035) 1px, transparent 1px);
+  background-size:60px 60px;mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 72%);}
+.content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;}
+.top{display:flex;justify-content:space-between;align-items:center;height:58px;padding-bottom:14px;border-bottom:1px solid rgba(16,17,19,.14);margin-bottom:24px;flex:none;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand img{width:44px;height:44px;display:block;}
+.brand .name{font-size:22px;font-weight:800;letter-spacing:-.03em;}
+.brand .sep{width:1px;height:22px;background:rgba(16,17,19,.2);margin:0 4px;}
+.brand .tag{font-family:"JetBrains Mono",monospace;font-size:14px;color:#6f706d;letter-spacing:.02em;}
+.page{font-family:"JetBrains Mono",monospace;font-size:17px;color:#6f706d;letter-spacing:.04em;}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:17px;letter-spacing:.1em;color:#ec6b38;font-weight:600;flex:none;}
+h1{font-size:88px;line-height:1.04;letter-spacing:-.06em;font-weight:900;margin:0;}
+h2{font-size:62px;line-height:1.1;letter-spacing:-.05em;font-weight:900;margin:0;}
+h2 em,h1 em{font-style:normal;color:#ec6b38;}
+.sub{font-size:24px;color:#6f706d;line-height:1.45;margin-top:12px;}
+.mono{font-family:"JetBrains Mono","Noto Sans CJK SC",monospace;}
+.muted{color:#6f706d}
+.orange{color:#ec6b38}
+.card{background:#fffdf8;border:1px solid rgba(16,17,19,.14);border-radius:3px;}
+.card.orange-l{border-left:5px solid #ec6b38;}
+.card.ink-l{border-left:5px solid #101113;}
+.card.mint-l{border-left:5px solid #588b79;}
+.card.blue-l{border-left:5px solid #557f9e;}
+.card.violet-l{border-left:5px solid #7a6aa2;}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(16,17,19,.2);background:#fffdf8;color:#101113;border-radius:2px;padding:6px 12px;font-size:19px;font-weight:700;white-space:nowrap;}
+.pill.orange{border-color:rgba(236,107,56,.5);background:rgba(236,107,56,.08);color:#a84422;}
+.pill.dark{background:#101113;border-color:#101113;color:#fffdf8;}
+.pill.violet{border-color:rgba(122,106,162,.45);background:rgba(122,106,162,.09);color:#5b4a82;}
+.flowstep{border:1px solid rgba(16,17,19,.14);background:#fffdf8;padding:10px 12px;font-size:16px;color:#2b2c2a;line-height:1.4;border-radius:2px;}
+.flowstep .n{display:block;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:#ec6b38;margin-bottom:3px;}
+.small{font-size:20px;color:#6f706d;line-height:1.45;}
+.footer{margin-top:auto;padding-top:12px;border-top:1px solid rgba(16,17,19,.14);display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:15px;color:#6f706d;flex:none;}
+.footer .src{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap;}
+.imgframe{background:#fffdf8;border:1px solid rgba(16,17,19,.16);padding:7px;border-radius:2px;overflow:hidden;}
+.imgframe img{display:block;width:100%;height:100%;object-fit:contain;}
+.cap{font-size:16px;color:#6f706d;margin-top:8px;line-height:1.35;display:flex;justify-content:space-between;gap:10px;}
+.statnum{font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:-.05em;line-height:1;}
+.rule{height:1px;background:rgba(16,17,19,.12);}
+</style></head>
+<body><div class="slide"><div class="content">
+<div class="top">
+  <div class="brand">
+    <img src="file:///home/xiachen/xhs-rpi-bench/assets/rpi-logo.png" alt="rpi logo">
+    <span class="name">rpi</span><span class="sep"></span>
+    <span class="tag">Rust-native coding-agent runtime · 2026-12 内存横评</span>
+  </div>
+  <div class="page">02 / 17</div>
+</div>
+
+<div class="kicker">01 / 项目介绍</div>
+<h2 style="margin-top:14px;">rpi：<em>Rust 原生</em>的<br>桌面 coding agent</h2>
+<div class="sub">WorkRPi 是 rpi 生态的桌面端（Rust + GPUI）；同一套内核，也跑在终端、浏览器、手机和 SDK 里。</div>
+
+<div style="display:grid;grid-template-columns:1.04fr 0.96fr;gap:22px;margin-top:20px;flex:1;min-height:0;">
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <div class="card orange-l" style="padding:22px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:31px;font-weight:800;">Rust</span><span class="mono" style="font-size:15px;color:#6f706d;">single binary</span></div>
+      <div style="font-size:21px;color:#2b2c2a;margin-top:6px;line-height:1.45;">单二进制；无 Node / Bun / Chromium。</div>
+      <div class="mono" style="font-size:15px;color:#a84422;margin-top:8px;">rpi 1.4.0 冷启动 11.9 ms · 就绪 RSS 27.0 MiB</div>
+    </div>
+    <div class="card orange-l" style="padding:22px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:31px;font-weight:800;">Rich</span><span class="mono" style="font-size:15px;color:#6f706d;">54 packages</span></div>
+      <div style="font-size:21px;color:#2b2c2a;margin-top:6px;line-height:1.45;">插件 ABI：cdylib + C ABI；54 个包、46 个扩展。</div>
+      <div class="mono" style="font-size:15px;color:#a84422;margin-top:8px;">46 extensions / 4 skills / 2 desktop plugins / 2 agent packages</div>
+    </div>
+    <div class="card orange-l" style="padding:22px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-size:31px;font-weight:800;">Reusable</span><span class="mono" style="font-size:15px;color:#6f706d;">library-first</span></div>
+      <div style="font-size:21px;color:#2b2c2a;margin-top:6px;line-height:1.45;">先是一套库，再是 CLI；也能嵌进你自己的进程。</div>
+      <div class="mono" style="font-size:15px;color:#a84422;margin-top:8px;">11 crates · 同一版本号 · 六入口共用会话 / 工具 / 插件</div>
+    </div>
+    <div class="card" style="padding:18px 22px;background:#101113;color:#fffdf8;border-color:#101113;flex:none;">
+      <div style="font-size:20px;font-weight:800;color:#ec6b38;">WorkRPi 桌面端是 rpi 生态的一员</div>
+      <div style="font-size:16px;color:#c9cbc5;margin-top:4px;line-height:1.5;">同一套 Rust 内核：终端、浏览器、桌面、手机、SDK 互通。<br>ACP 可切换 Claude / Codex / OpenCode / Pi。</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:24px 24px;display:flex;flex-direction:column;">
+    <div style="font-size:25px;font-weight:800;">六个入口，一个核心</div>
+    <div class="small" style="font-size:17px;margin-top:5px;">同一个 rpi 核心，六种形态；换壳不换内核。</div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:0;padding:14px 0 16px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div class="pill" style="justify-content:center;font-size:21px;padding:19px 10px;">终端 TUI</div>
+      <div class="pill orange" style="justify-content:center;font-size:21px;padding:19px 10px;">WorkRPi 桌面</div>
+      <div class="pill" style="justify-content:center;font-size:21px;padding:19px 10px;">rpi-web</div>
+      <div class="pill" style="justify-content:center;font-size:21px;padding:19px 10px;">远程 server/client</div>
+      <div class="pill" style="justify-content:center;font-size:21px;padding:19px 10px;">MCP 服务器</div>
+      <div class="pill" style="justify-content:center;font-size:21px;padding:19px 10px;">SDK</div>
+    </div>
+    <div style="padding:16px 18px;background:#f7f5ef;border:1px dashed rgba(16,17,19,.18);font-size:17.5px;color:#2b2c2a;line-height:1.55;">
+      <b>为什么能共用：</b>会话、工具（read / bash / edit / write / docs / durable）、插件、模型路由都在宿主里；外面每个壳只负责显示与交互。
+    </div>
+    <div>
+      <div style="font-size:16px;font-weight:800;color:#101113;margin-bottom:8px;">同一个核心，三种壳的峰值 RSS</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+        <div style="border-top:2px solid #101113;padding-top:8px;">
+          <div class="mono" style="font-size:24px;font-weight:800;white-space:nowrap;">40.5<span style="font-size:12px;font-weight:600;"> MiB</span></div>
+          <div class="small" style="font-size:14.5px;margin-top:1px;">rpi TUI</div>
+        </div>
+        <div style="border-top:2px solid #557f9e;padding-top:8px;">
+          <div class="mono" style="font-size:24px;font-weight:800;white-space:nowrap;">101.2<span style="font-size:12px;font-weight:600;"> MiB</span></div>
+          <div class="small" style="font-size:14.5px;margin-top:1px;">rpi-web</div>
+        </div>
+        <div style="border-top:2px solid #ec6b38;padding-top:8px;">
+          <div class="mono" style="font-size:24px;font-weight:800;color:#a84422;white-space:nowrap;">414.0<span style="font-size:12px;font-weight:600;"> MiB</span></div>
+          <div class="small" style="font-size:14.5px;margin-top:1px;">WorkRPi 桌面</div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div style="padding-top:16px;border-top:1px solid rgba(16,17,19,.12);">
+      <div style="display:inline-block;background:#101113;color:#fffdf8;padding:10px 16px;font-size:19px;font-weight:800;">同一个 rpi 核心</div>
+      <div class="small" style="font-size:17px;margin-top:8px;">执行永远在 rpi 宿主；跑任务时不背第二套运行时。</div>
+    </div>
+  </div>
+</div>
+
+<div class="card mint-l" style="margin-top:16px;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:22px;">
+  <div>
+    <div style="font-size:22px;font-weight:800;">在线试玩三个官方界面</div>
+    <div class="small" style="font-size:16.5px;margin-top:3px;">TUI · rpi-web · WorkRPi（1:1 复刻，脚本播放）</div>
+  </div>
+  <div class="mono" style="font-size:18.5px;font-weight:700;color:#101113;background:#f0ece1;border:1px solid rgba(16,17,19,.16);padding:12px 18px;white-space:nowrap;">davidhinton-xcpc.github.io/rpi-ui-demo</div>
+</div>
+
+<div class="footer"><span>rpi · WorkRPi 桌面 · Rust-native coding-agent runtime</span><span class="src">github.com/DavidHinton-xcpc/rpi-benchmarks</span></div>
+</div></div></body></html>

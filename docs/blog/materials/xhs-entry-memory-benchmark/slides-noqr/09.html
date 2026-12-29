@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:1080px;height:1440px;overflow:hidden;background:#f4f1e9;}
+body{font-family:"Noto Sans CJK SC","Noto Sans","DejaVu Sans",sans-serif;color:#101113;-webkit-font-smoothing:antialiased;}
+.slide{position:relative;width:1080px;height:1440px;padding:44px 60px 30px;overflow:hidden;background:#f4f1e9;display:flex;flex-direction:column;}
+.slide:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(16,17,19,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(16,17,19,.035) 1px, transparent 1px);
+  background-size:60px 60px;mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 72%);}
+.content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;}
+.top{display:flex;justify-content:space-between;align-items:center;height:58px;padding-bottom:14px;border-bottom:1px solid rgba(16,17,19,.14);margin-bottom:24px;flex:none;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand img{width:44px;height:44px;display:block;}
+.brand .name{font-size:22px;font-weight:800;letter-spacing:-.03em;}
+.brand .sep{width:1px;height:22px;background:rgba(16,17,19,.2);margin:0 4px;}
+.brand .tag{font-family:"JetBrains Mono",monospace;font-size:14px;color:#6f706d;letter-spacing:.02em;}
+.page{font-family:"JetBrains Mono",monospace;font-size:17px;color:#6f706d;letter-spacing:.04em;}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:17px;letter-spacing:.1em;color:#ec6b38;font-weight:600;flex:none;}
+h1{font-size:88px;line-height:1.04;letter-spacing:-.06em;font-weight:900;margin:0;}
+h2{font-size:62px;line-height:1.1;letter-spacing:-.05em;font-weight:900;margin:0;}
+h2 em,h1 em{font-style:normal;color:#ec6b38;}
+.sub{font-size:24px;color:#6f706d;line-height:1.45;margin-top:12px;}
+.mono{font-family:"JetBrains Mono","Noto Sans CJK SC",monospace;}
+.muted{color:#6f706d}
+.orange{color:#ec6b38}
+.card{background:#fffdf8;border:1px solid rgba(16,17,19,.14);border-radius:3px;}
+.card.orange-l{border-left:5px solid #ec6b38;}
+.card.ink-l{border-left:5px solid #101113;}
+.card.mint-l{border-left:5px solid #588b79;}
+.card.blue-l{border-left:5px solid #557f9e;}
+.card.violet-l{border-left:5px solid #7a6aa2;}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(16,17,19,.2);background:#fffdf8;color:#101113;border-radius:2px;padding:6px 12px;font-size:19px;font-weight:700;white-space:nowrap;}
+.pill.orange{border-color:rgba(236,107,56,.5);background:rgba(236,107,56,.08);color:#a84422;}
+.pill.dark{background:#101113;border-color:#101113;color:#fffdf8;}
+.pill.violet{border-color:rgba(122,106,162,.45);background:rgba(122,106,162,.09);color:#5b4a82;}
+.flowstep{border:1px solid rgba(16,17,19,.14);background:#fffdf8;padding:10px 12px;font-size:16px;color:#2b2c2a;line-height:1.4;border-radius:2px;}
+.flowstep .n{display:block;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:#ec6b38;margin-bottom:3px;}
+.small{font-size:20px;color:#6f706d;line-height:1.45;}
+.footer{margin-top:auto;padding-top:12px;border-top:1px solid rgba(16,17,19,.14);display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:15px;color:#6f706d;flex:none;}
+.footer .src{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap;}
+.imgframe{background:#fffdf8;border:1px solid rgba(16,17,19,.16);padding:7px;border-radius:2px;overflow:hidden;}
+.imgframe img{display:block;width:100%;height:100%;object-fit:contain;}
+.cap{font-size:16px;color:#6f706d;margin-top:8px;line-height:1.35;display:flex;justify-content:space-between;gap:10px;}
+.statnum{font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:-.05em;line-height:1;}
+.rule{height:1px;background:rgba(16,17,19,.12);}
+</style></head>
+<body><div class="slide"><div class="content">
+<div class="top">
+  <div class="brand">
+    <img src="file:///home/xiachen/xhs-rpi-bench/assets/rpi-logo.png" alt="rpi logo">
+    <span class="name">rpi</span><span class="sep"></span>
+    <span class="tag">Rust-native coding-agent runtime · 2026-12 内存横评</span>
+  </div>
+  <div class="page">09 / 17</div>
+</div>
+
+<div class="kicker">08 / 测试结果 · 空载与就绪</div>
+<h2 style="margin-top:14px;">启动之后，谁更轻？</h2>
+<div class="sub">空载 = 启动完成、什么都不做 · 就绪 = 从启动到可用</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px;">
+  <div class="card orange-l" style="padding:24px 26px;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="pill orange">WorkRPi 桌面</span><span class="mono" style="font-size:15px;color:#6f706d;">2 个进程</span>
+    </div>
+    <div style="margin-top:22px;">
+      <div class="small" style="font-size:19px;">空载 RSS</div>
+      <div class="statnum" style="font-size:92px;color:#a84422;margin-top:4px;">228.1<span style="font-size:30px;"> MiB</span></div>
+    </div>
+    <div class="rule" style="margin:16px 0;"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 16px;">
+      <div><div class="small" style="font-size:18px;">空载 Anon</div><div class="mono" style="font-size:36px;font-weight:800;">51.2</div></div>
+      <div><div class="small" style="font-size:18px;">空载 cgroup</div><div class="mono" style="font-size:36px;font-weight:800;">59.6</div></div>
+      <div><div class="small" style="font-size:18px;">就绪</div><div class="mono" style="font-size:36px;font-weight:800;">500 ms</div></div>
+      <div><div class="small" style="font-size:18px;">测试版本</div><div class="mono" style="font-size:24px;font-weight:800;margin-top:8px;">0.1.79</div></div>
+    </div>
+    <div style="margin-top:20px;padding:14px 16px;background:#f7f5ef;border:1px dashed rgba(16,17,19,.18);font-size:18px;color:#2b2c2a;line-height:1.6;">
+      <b>空载时在跑什么：</b>GUI 壳（GPUI 渲染主进程）+ local-service（本地服务）。没有 Node / Bun 常驻，会话打开才拉起 rpi 本地 host。
+    </div>
+  </div>
+
+  <div class="card violet-l" style="padding:24px 26px;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="pill violet">OpenCode Rune</span><span class="mono" style="font-size:15px;color:#6f706d;">2 个进程</span>
+    </div>
+    <div style="margin-top:22px;">
+      <div class="small" style="font-size:19px;">空载 RSS</div>
+      <div class="statnum" style="font-size:92px;margin-top:4px;">707.8<span style="font-size:30px;"> MiB</span></div>
+    </div>
+    <div class="rule" style="margin:16px 0;"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 16px;">
+      <div><div class="small" style="font-size:18px;">空载 Anon</div><div class="mono" style="font-size:36px;font-weight:800;">424.9</div></div>
+      <div><div class="small" style="font-size:18px;">空载 cgroup</div><div class="mono" style="font-size:36px;font-weight:800;">1038.7</div></div>
+      <div><div class="small" style="font-size:18px;">就绪</div><div class="mono" style="font-size:36px;font-weight:800;">1201 ms</div></div>
+      <div><div class="small" style="font-size:18px;">测试版本</div><div class="mono" style="font-size:24px;font-weight:800;margin-top:8px;">dev-611</div></div>
+    </div>
+    <div style="margin-top:20px;padding:14px 16px;background:#f7f5ef;border:1px dashed rgba(16,17,19,.18);font-size:18px;color:#2b2c2a;line-height:1.6;">
+      <b>空载时在跑什么：</b>Rune GUI 壳 + 内置 Bun <span class="mono" style="font-size:16px;">opencode-cli serve --service</span> 常驻，基线从启动就抬高。
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:18px;padding:24px 28px;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;">
+  <div style="display:grid;grid-template-columns:1fr 1fr 270px;gap:32px;align-items:center;">
+    <div>
+      <div style="font-size:22px;font-weight:800;">空载 RSS</div>
+      <div style="margin-top:16px;">
+        <div style="font-size:16px;color:#6f706d;">WorkRPi 桌面</div>
+        <div style="height:32px;background:#ece8dd;margin-top:5px;"><div style="width:32.2%;height:100%;background:#ec6b38;"></div></div>
+        <div class="mono" style="font-size:21px;font-weight:800;color:#a84422;margin-top:3px;">228.1 MiB</div>
+      </div>
+      <div style="margin-top:18px;">
+        <div style="font-size:16px;color:#6f706d;">OpenCode Rune</div>
+        <div style="height:32px;background:#ece8dd;margin-top:5px;"><div style="width:100%;height:100%;background:#9185bb;"></div></div>
+        <div class="mono" style="font-size:21px;font-weight:800;color:#5b4a82;margin-top:3px;">707.8 MiB</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:22px;font-weight:800;">启动到就绪</div>
+      <div style="margin-top:16px;">
+        <div style="font-size:16px;color:#6f706d;">WorkRPi 桌面</div>
+        <div style="height:32px;background:#ece8dd;margin-top:5px;"><div style="width:41.6%;height:100%;background:#c9cfd8;"></div></div>
+        <div class="mono" style="font-size:21px;font-weight:800;color:#3d5266;margin-top:3px;">500 ms</div>
+      </div>
+      <div style="margin-top:18px;">
+        <div style="font-size:16px;color:#6f706d;">OpenCode Rune</div>
+        <div style="height:32px;background:#ece8dd;margin-top:5px;"><div style="width:100%;height:100%;background:#8f9aab;"></div></div>
+        <div class="mono" style="font-size:21px;font-weight:800;color:#3d5266;margin-top:3px;">1201 ms</div>
+      </div>
+    </div>
+    <div style="border-left:1px solid rgba(16,17,19,.12);padding-left:30px;">
+      <div class="mono" style="font-size:62px;font-weight:800;color:#a84422;line-height:1;">3.1×</div>
+      <div class="small" style="font-size:17px;margin-top:4px;">空载 RSS 差距</div>
+      <div class="mono" style="font-size:44px;font-weight:800;margin-top:20px;line-height:1;">2.4×</div>
+      <div class="small" style="font-size:17px;margin-top:4px;">就绪时间差距</div>
+    </div>
+  </div>
+  <div class="small" style="font-size:16px;margin-top:22px;padding-top:14px;border-top:1px solid rgba(16,17,19,.12);line-height:1.5;">Rune 空载含内置的 <span class="mono" style="font-size:15px;">opencode-cli serve --service</span>（Bun）；WorkRPi 桌面空载 = GUI + local-service，会话打开才拉起 rpi 本地 host。</div>
+</div>
+
+<div class="footer"><span>同一任务 shop_tdd · 3 轮中位 · cgroup v2 + 200ms 采样 · 数据 2026-12-25</span><span class="src">github.com/DavidHinton-xcpc/rpi-benchmarks</span></div>
+</div></div></body></html>

@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:1080px;height:1440px;overflow:hidden;background:#f4f1e9;}
+body{font-family:"Noto Sans CJK SC","Noto Sans","DejaVu Sans",sans-serif;color:#101113;-webkit-font-smoothing:antialiased;}
+.slide{position:relative;width:1080px;height:1440px;padding:44px 60px 30px;overflow:hidden;background:#f4f1e9;display:flex;flex-direction:column;}
+.slide:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(16,17,19,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(16,17,19,.035) 1px, transparent 1px);
+  background-size:60px 60px;mask-image:linear-gradient(180deg, rgba(0,0,0,.7), transparent 72%);}
+.content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;}
+.top{display:flex;justify-content:space-between;align-items:center;height:58px;padding-bottom:14px;border-bottom:1px solid rgba(16,17,19,.14);margin-bottom:24px;flex:none;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand img{width:44px;height:44px;display:block;}
+.brand .name{font-size:22px;font-weight:800;letter-spacing:-.03em;}
+.brand .sep{width:1px;height:22px;background:rgba(16,17,19,.2);margin:0 4px;}
+.brand .tag{font-family:"JetBrains Mono",monospace;font-size:14px;color:#6f706d;letter-spacing:.02em;}
+.page{font-family:"JetBrains Mono",monospace;font-size:17px;color:#6f706d;letter-spacing:.04em;}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:17px;letter-spacing:.1em;color:#ec6b38;font-weight:600;flex:none;}
+h1{font-size:88px;line-height:1.04;letter-spacing:-.06em;font-weight:900;margin:0;}
+h2{font-size:62px;line-height:1.1;letter-spacing:-.05em;font-weight:900;margin:0;}
+h2 em,h1 em{font-style:normal;color:#ec6b38;}
+.sub{font-size:24px;color:#6f706d;line-height:1.45;margin-top:12px;}
+.mono{font-family:"JetBrains Mono","Noto Sans CJK SC",monospace;}
+.muted{color:#6f706d}
+.orange{color:#ec6b38}
+.card{background:#fffdf8;border:1px solid rgba(16,17,19,.14);border-radius:3px;}
+.card.orange-l{border-left:5px solid #ec6b38;}
+.card.ink-l{border-left:5px solid #101113;}
+.card.mint-l{border-left:5px solid #588b79;}
+.card.blue-l{border-left:5px solid #557f9e;}
+.card.violet-l{border-left:5px solid #7a6aa2;}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(16,17,19,.2);background:#fffdf8;color:#101113;border-radius:2px;padding:6px 12px;font-size:19px;font-weight:700;white-space:nowrap;}
+.pill.orange{border-color:rgba(236,107,56,.5);background:rgba(236,107,56,.08);color:#a84422;}
+.pill.dark{background:#101113;border-color:#101113;color:#fffdf8;}
+.pill.violet{border-color:rgba(122,106,162,.45);background:rgba(122,106,162,.09);color:#5b4a82;}
+.flowstep{border:1px solid rgba(16,17,19,.14);background:#fffdf8;padding:10px 12px;font-size:16px;color:#2b2c2a;line-height:1.4;border-radius:2px;}
+.flowstep .n{display:block;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:#ec6b38;margin-bottom:3px;}
+.small{font-size:20px;color:#6f706d;line-height:1.45;}
+.footer{margin-top:auto;padding-top:12px;border-top:1px solid rgba(16,17,19,.14);display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:15px;color:#6f706d;flex:none;}
+.footer .src{font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap;}
+.imgframe{background:#fffdf8;border:1px solid rgba(16,17,19,.16);padding:7px;border-radius:2px;overflow:hidden;}
+.imgframe img{display:block;width:100%;height:100%;object-fit:contain;}
+.cap{font-size:16px;color:#6f706d;margin-top:8px;line-height:1.35;display:flex;justify-content:space-between;gap:10px;}
+.statnum{font-family:"JetBrains Mono",monospace;font-weight:800;letter-spacing:-.05em;line-height:1;}
+.rule{height:1px;background:rgba(16,17,19,.12);}
+</style></head>
+<body><div class="slide"><div class="content">
+<div class="top">
+  <div class="brand">
+    <img src="file:///home/xiachen/xhs-rpi-bench/assets/rpi-logo.png" alt="rpi logo">
+    <span class="name">rpi</span><span class="sep"></span>
+    <span class="tag">Rust-native coding-agent runtime · 2026-12 内存横评</span>
+  </div>
+  <div class="page">16 / 17</div>
+</div>
+
+<div class="kicker">15 / 技术实现 · OpenCode Rune</div>
+<h2 style="margin-top:14px;">OpenCode Rune<br>是怎么做到的？</h2>
+<div class="sub">Rust + Rune 从零重写的桌面端，零 Electron、零 Chromium。</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;flex:1;min-height:0;">
+
+<div class="card" style="padding:14px 18px;display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;flex:1;">
+  <div class="mono" style="font-size:25px;font-weight:800;color:#7a6aa2;">01</div>
+  <div><div style="font-size:23px;font-weight:800;">Rust + Rune 原生引擎</div><div style="font-size:19px;color:#6f706d;line-height:1.4;margin-top:2px;">Metal / DX12 / Vulkan / WebGPU；启动零 Electron、零 DOM、零 Chromium。</div></div>
+</div>
+<div class="card" style="padding:14px 18px;display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;flex:1;">
+  <div class="mono" style="font-size:25px;font-weight:800;color:#7a6aa2;">02</div>
+  <div><div style="font-size:23px;font-weight:800;">浏览器按需加载</div><div style="font-size:19px;color:#6f706d;line-height:1.4;margin-top:2px;">内置浏览器用 CEF sidecar，打开才拉起；Office 预览引擎也懒加载，不开就不付内存。</div></div>
+</div>
+<div class="card" style="padding:14px 18px;display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;flex:1;">
+  <div class="mono" style="font-size:25px;font-weight:800;color:#7a6aa2;">03</div>
+  <div><div style="font-size:23px;font-weight:800;">原生组件</div><div style="font-size:19px;color:#6f706d;line-height:1.4;margin-top:2px;">GPU 字形渲染、Ghostty-VT 终端、虚拟化代码 / Diff 视图、SQLite + mmap draft journal、63 语言 / RTL。</div></div>
+</div>
+<div class="card" style="padding:14px 18px;display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;flex:1;">
+  <div class="mono" style="font-size:25px;font-weight:800;color:#7a6aa2;">04</div>
+  <div><div style="font-size:23px;font-weight:800;">内存工程</div><div style="font-size:19px;color:#6f706d;line-height:1.4;margin-top:2px;">mimalloc + 小页 / MADV_NOHUGEPAGE 补丁；切 tab trim、30s sweep、5min maintenance、Linux purge。</div></div>
+</div>
+<div class="card" style="padding:14px 18px;display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;flex:1;">
+  <div class="mono" style="font-size:25px;font-weight:800;color:#7a6aa2;">05</div>
+  <div><div style="font-size:23px;font-weight:800;">进程模型</div><div style="font-size:19px;color:#6f706d;line-height:1.4;margin-top:2px;">GUI 本体约 225–238 MiB（2 进程）；Agent 侧由内置 Bun 服务承担：opencode-cli serve --service，约 340–522 MiB。</div></div>
+</div>
+<div class="card" style="padding:14px 18px;display:grid;grid-template-columns:48px 1fr;gap:10px;align-items:center;flex:1;">
+  <div class="mono" style="font-size:25px;font-weight:800;color:#7a6aa2;">06</div>
+  <div><div style="font-size:23px;font-weight:800;">本次实测口径</div><div style="font-size:19px;color:#6f706d;line-height:1.4;margin-top:2px;">整棵进程树峰值 RSS 629.6 MiB、Anon 329.4 MiB、cgroup 930.0 MiB；空载 RSS 707.8 MiB，就绪 1201.3 ms。</div></div>
+</div>
+</div>
+
+<div class="footer"><span>rpi · WorkRPi 桌面 · 2026-12 入口内存横评</span><span class="src">github.com/DavidHinton-xcpc/rpi-benchmarks</span></div>
+</div></div></body></html>
