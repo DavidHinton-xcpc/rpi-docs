@@ -1,7 +1,7 @@
 ---
 layout: home
 hero:
-  name: rpi 文档
+  name: '<img src="/logo.png" alt="" class="hero-logo">rpi 文档'
   text: 让 Agent 真正进入工作流
   tagline: 库优先的 Rust Agent 运行时：核心库、扩展、技能、提示词、Package、插件与完整 Agent。
   actions:

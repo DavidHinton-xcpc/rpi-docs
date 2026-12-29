@@ -286,7 +286,8 @@ export default defineConfig({
   description: 'rpi、扩展、Agent Packages、技能、WorkrPi、桌面插件与生态发布文档',
   head,
   srcExclude: process.env.NODE_ENV === 'production' ? ['**/blog/posts/*.draft.md'] : [],
-  themeConfig: { logo: '/logo.png' },
+  // Keep the router from handling logo clicks before the image viewer.
+  themeConfig: { logo: '/logo.png', logoLink: { target: '_self' } },
   locales: {
     root: {
       label: '简体中文',

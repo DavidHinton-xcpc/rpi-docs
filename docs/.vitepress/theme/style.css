@@ -24,18 +24,16 @@
   width: var(--vp-nav-logo-height);
 }
 
-.VPHero .name::before {
-  content: '';
+.VPHero .hero-logo {
   display: inline-block;
   width: 1em;
   height: 1em;
   margin-inline-end: 0.24em;
   vertical-align: -0.14em;
-  background: url('/logo.png') center / contain no-repeat;
 }
 
 .dark .VPNavBarTitle .logo,
-.dark .VPHero .name::before {
+.dark .VPHero .hero-logo {
   filter: invert(1);
 }
 

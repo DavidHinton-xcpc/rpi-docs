@@ -38,16 +38,16 @@ const imageRoot = '/images/workrpi/'
       </button>
     </div>
     <div class="screen" :class="{ paired: view === 2 }">
-      <a :href="imageRoot + current.image" target="_blank" rel="noopener" :title="en ? 'Open full size' : '查看原图'">
+      <a :href="imageRoot + current.image" target="_blank" rel="noopener" aria-haspopup="dialog" :data-preview="current.alt" :title="en ? 'Open full size' : '查看原图'">
         <img :src="imageRoot + current.image" :alt="current.alt" loading="lazy" decoding="async">
       </a>
-      <a v-if="view === 2" class="phone" :href="imageRoot + 'pair-phone.webp'" target="_blank" rel="noopener" :title="en ? 'Open phone image' : '查看手机原图'">
+      <a v-if="view === 2" class="phone" :href="imageRoot + 'pair-phone.webp'" target="_blank" rel="noopener" aria-haspopup="dialog" data-preview :title="en ? 'Open phone image' : '查看手机原图'">
         <img :src="imageRoot + 'pair-phone.webp'" :alt="en ? 'The same conversation on a phone' : '手机端显示相同的会话和消息'" loading="lazy" decoding="async">
       </a>
     </div>
     <figcaption aria-live="polite">
       <span>{{ current.caption }}</span>
-      <a :href="imageRoot + current.image" target="_blank" rel="noopener">{{ en ? 'Full size' : '查看大图' }} ↗</a>
+      <a :href="imageRoot + current.image" target="_blank" rel="noopener" aria-haspopup="dialog" :data-preview="current.alt">{{ en ? 'Full size' : '查看大图' }} ⤢</a>
     </figcaption>
   </figure>
 </template>

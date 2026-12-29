@@ -2,6 +2,7 @@
 import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import AdSlot from './AdSlot.vue'
+import ImageViewer from './ImageViewer.vue'
 import ExtensionOverview from './ExtensionOverview.vue'
 import PwaInstall from './PwaInstall.vue'
 import WorkrPiShowcase from './WorkrPiShowcase.vue'
@@ -40,6 +41,7 @@ const { page, frontmatter, lang } = useData()
       <AdSlot placement="home-hero-after" />
     </template>
   </DefaultTheme.Layout>
+  <ImageViewer />
 </template>
 
 <style scoped>

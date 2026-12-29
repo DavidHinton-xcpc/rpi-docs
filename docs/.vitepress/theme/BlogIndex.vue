@@ -11,35 +11,37 @@ const posts = computed(() => data.filter(post => post.url.startsWith('/en/') ===
 <template>
   <div class="blog-list">
     <article v-for="post in posts" :key="post.url">
-      <a :href="post.url">
-        <div class="copy">
-          <div class="byline">
-            <span v-if="post.url.endsWith('.draft.html')" class="draft">{{ en ? 'Draft' : '草稿' }}</span>
-            <time :datetime="post.date">{{ post.date }}</time>
-            <span v-if="post.author">· {{ post.author }}</span>
-          </div>
-          <strong>{{ post.title }}</strong>
-          <div v-if="post.description" class="description">{{ post.description }}</div>
-          <div class="footer">
-            <span v-for="tag in post.tags" :key="tag" class="tag">{{ tag }}</span>
-            <span class="read">{{ en ? 'Read article' : '阅读全文' }} <span aria-hidden="true">→</span></span>
-          </div>
+      <a class="copy" :href="post.url">
+        <div class="byline">
+          <span v-if="post.url.endsWith('.draft.html')" class="draft">{{ en ? 'Draft' : '草稿' }}</span>
+          <time :datetime="post.date">{{ post.date }}</time>
+          <span v-if="post.author">· {{ post.author }}</span>
         </div>
-        <img v-if="post.cover" :src="post.cover" alt="" width="320" height="210">
+        <strong>{{ post.title }}</strong>
+        <div v-if="post.description" class="description">{{ post.description }}</div>
+        <div class="footer">
+          <span v-for="tag in post.tags" :key="tag" class="tag">{{ tag }}</span>
+          <span class="read">{{ en ? 'Read article' : '阅读全文' }} <span aria-hidden="true">→</span></span>
+        </div>
       </a>
+      <button v-if="post.cover" class="cover" data-preview aria-haspopup="dialog" :aria-label="`${en ? 'Enlarge cover' : '放大封面'} · ${post.title}`">
+        <img :src="post.cover" :alt="post.title" width="320" height="210">
+      </button>
     </article>
   </div>
 </template>
 
 <style scoped>
 .blog-list { margin-top: 32px; container-type: inline-size; }
-article { border-top: 1px solid var(--vp-c-divider); }
 article:last-child { border-bottom: 1px solid var(--vp-c-divider); }
-article a {
+article {
+  border-top: 1px solid var(--vp-c-divider);
   display: flex;
   align-items: center;
   gap: 5%;
   padding: 30px 0;
+}
+article a {
   text-decoration: none;
   color: var(--vp-c-text-1);
   font-weight: 400;
@@ -55,9 +57,10 @@ article a:hover strong, .read { color: var(--vp-c-brand-1); }
 .footer { margin-top: 20px; }
 .tag { border-radius: 6px; background: var(--vp-c-bg-soft); padding: 2px 9px; }
 .read { margin-left: auto; font-weight: 600; }
-img { width: 34%; height: auto; aspect-ratio: 32 / 21; object-fit: cover; border-radius: 14px; }
+.cover { width: 34%; cursor: zoom-in; }
+img { width: 100%; height: auto; aspect-ratio: 32 / 21; object-fit: cover; border-radius: 14px; }
 @container (max-width: 620px) {
-  article a { flex-direction: column-reverse; align-items: stretch; gap: 20px; padding: 22px 0; }
-  img { width: 100%; }
+  article { flex-direction: column-reverse; align-items: stretch; gap: 20px; padding: 22px 0; }
+  .cover { width: 100%; }
 }
 </style>

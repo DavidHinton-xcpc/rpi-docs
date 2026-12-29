@@ -86,7 +86,7 @@ const steps = computed(() => [
   <figure class="composition-figure">
     <div class="pipeline">
       <div v-for="(step, i) in steps" :key="step.art" class="stage">
-        <img :src="step.art" width="200" height="156" alt="">
+        <img :src="step.art" width="200" height="156" :alt="step.name">
         <div v-if="step.next" class="connector" aria-hidden="true">
           <span>{{ step.next }}</span>
           <svg fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">

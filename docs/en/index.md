@@ -1,7 +1,7 @@
 ---
 layout: home
 hero:
-  name: rpi Docs
+  name: '<img src="/logo.png" alt="" class="hero-logo">rpi Docs'
   text: Put Agents Truly into Your Workflow
   tagline: "A library-first Rust Agent runtime: core libraries, extensions, skills, prompts, Packages, plugins, and complete Agents."
   actions:
