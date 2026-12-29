@@ -164,16 +164,13 @@ summary{cursor:pointer;font-weight:700}
 <p class="sub">逐条对照本次实际执行情况。结论：报告中的所有对比数值均取<b>中位数</b>；采用多轮随机顺序 + 预热 + 静置条件；真模型也补到 5 轮。唯一无法通过重复消除的是本机公网到 example.com 的路径噪声（https 项，已明确降权不计入结论）。</p>
 <div class="table-wrap">
 <table class="tbl">
-<tr><th>检查项</th><th>本次实际做法</th><th>结果 / 证据</th></tr>
-<tr><td>是否全部取中位数</td><td>每项先算每个 agent 的每轮值，报告取 <b>median</b>；日志同时打印 Q1–Q3 与 95% bootstrap 倍率区间。未用平均值掩盖院外值。</td><td>报告正文所有数字均为中位数；raw JSON 保留每一轮原始值。</td></tr>
-<tr><td>测试轮数</td><td>主任务 <b>n=15</b>；按原公示方法，昂贵任务的轮数乘 share：silent / stream / flood = <b>8 轮</b>，idle / ten = <b>5 轮</b>（原方法约定，不是漏测）。</td><td>ready/reply/project/resume/open/bash/files/output/https 各 15 轮×3；silent/stream/flood 各 8×3；idle/ten 各 5×3；共 <b>274 次有效计数运行</b>。</td></tr>
-<tr><td>轮次顺序随机化</td><td>每一轮用固定随机种子打乱三者的执行顺序，避免“总是先跑/后跑”的系统偏差。</td><td><code>random.Random(1)</code> + 每轮 <code>random.sample</code>。</td></tr>
-<tr><td>预热</td><td>每个 job 先做一次不计分预热；每个计数运行之前，同一个程序先跑一遍不计分（文件页进内存 / 连接热起来）。</td><td>macOS 原方法为 page cache 而设；Linux 上同样执行。</td></tr>
-<tr><td>排除机器干扰</td><td>每次计数前读取 <code>/proc/stat</code>，等总 CPU 占用低于 30% 才跑；单次最多等 60 秒。</td><td>n=15 运行日志：所有 job <b>loud runs = 0</b>，即每次都在安静机器上运行。</td></tr>
-<tr><td>环境隔离</td><td>每个 agent 使用独立空 HOME/配置目录，独立 <code>TMPDIR</code>；同一 mock HTTP server、同一工作目录、同一 100×30 PTY、同一环境变量。</td><td>无跨 agent 缓存/配置污染；PI 用 Node 22，RPI/Blood 为官方原版二进制。</td></tr>
-<tr><td>复跑一致性</td><td>n=11 与 n=15 两次独立整跑对比方向与量级；报告采用 n=15。</td><td>见表下；所有主要结论方向一致。</td></tr>
-<tr><td>真模型轮数</td><td>3 类任务 × 3 agent × <b>5 轮</b>随机顺序 = 45 次调用；每轮独立临时工作目录、校验输出/文件改动。</td><td><b>45/45 通过</b>；中位数与范围见真模型章节。真实延迟受上游排队主导，不作为程序开销排名。</td></tr>
-<tr><td>已知限制</td><td>① https 项网络噪声过大；② Linux 内存/唤醒口径与 macOS 不同；③ 真模型 PI Blood 因 TLS 1.3-only 需本地中继；④ 视觉测试跳过。</td><td>详见“方法与口径”和真模型章节；原始数据可复核。</td></tr>
+<tr><th>测试条件</th><th>设置</th></tr>
+<tr><td>中位数 / 轮数</td><td>全部中位数；主任务 n=15，silent/stream/flood 8，idle/ten 5；真模型 5 轮 × 3 任务 × 3 agent</td></tr>
+<tr><td>顺序 / 预热 / 静置</td><td>每轮随机顺序；计数前预热；等待总 CPU &lt;30%，loud runs = 0</td></tr>
+<tr><td>环境隔离</td><td>各 agent 独立空 HOME / TMPDIR；同 mock server、cwd、100×30 PTY、环境变量</td></tr>
+<tr><td>插件</td><td>三者无额外插件 / MCP / codemode / 视觉测试</td></tr>
+<tr><td>测量口径</td><td>Linux /proc：CPU utime+stime（10ms tick）、PSS/VmHWM；wakeups 为主线程口径，仅供参考</td></tr>
+<tr><td>限制</td><td>https 公网噪声大，不用于排名；真模型 Blood 因 TLS1.3-only 经本地中继</td></tr>
 </table>
 </div>
 <div class="callout yellow" style="margin-top:12px"><b>n=11 → n=15 一致性抽样（中位数，PI / RPI / PI Blood）：</b>
